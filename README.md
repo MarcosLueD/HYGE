@@ -66,6 +66,8 @@ HYGE/
 ├── docs/TESTES.md      roteiro dos testes que só dá para fazer no Roblox
 ├── tools/check.js      validador estático (usado pelo build)
 ├── tools/leaks.js      procura conexões que o Unload não desconectaria (v9.1)
+├── tools/owl.js        embute assets/owl_128.png no script (npm run owl, v9.4)
+├── assets/             a coruja do logo: owl.png (512 px, para Decal) e owl_128.png (embutida)
 └── build.js            junta src/ → main.lua + manifest.json
 ```
 
@@ -133,7 +135,7 @@ Roda `tests/*.test.js` com o test runner do Node (sem dependência extra além d
 | `profiles.test.js` | perfil inválido não muda nada; erro no meio volta ao estado anterior; Freecam/Drone nunca ligam |
 | `server.test.js` | servidor com o Roblox imitado: cargos e permissão por ação (moderador / admin / dono, proteção de cargo), `HYGE_Status`, alvo inexistente / que saiu / sem personagem / você mesmo, argumento inválido ou a mais, limite por ação e geral, registro (sem inundação, sem dados desnecessários), erro interno que não vaza, filtro, entrega do painel |
 | `hud.test.js` | barras do HUD (v9.3): qualidade da conexão pelo ping, cor do FPS, dock recolhido sempre inteiro fora da tela, alça à vista e fora do alcance da janela, estado salvo na config |
-| `brand.test.js` | visual do logo (v9.4): triângulo equilátero com os traços ligando os vértices e cabendo na caixa, miolo sem fresta escondido pelo contorno, versões comparadas por número, troca única Grafite → HYGE (só na config do disco), todos os temas com as mesmas chaves, contraste do tema HYGE, da faixa do Início e das barras do HUD |
+| `brand.test.js` | visual do logo (v9.4): triângulo equilátero com os traços ligando os vértices e cabendo na caixa, miolo sem fresta escondido pelo contorno, versões comparadas por número, troca única Grafite → HYGE (só na config do disco), todos os temas com as mesmas chaves, contraste do tema HYGE, da faixa do Início e das barras do HUD; coruja: base64 em Lua igual ao Node, embutida = `assets/owl_128.png` byte a byte, ordem MascotId → embutida → nenhuma, grava o PNG só quando muda |
 | `bridge.test.js` | o cliente (v9.2): sem servidor / sem cargo / sem permissão nada é enviado nem simulado e o motivo aparece; os pedidos saem no formato que o servidor aceita; liga/desliga só com a confirmação; servidor v9.1; `HYGE_Status` estranho ou que trava |
 | `diag.test.js` | contabilidade de conexões e tarefas; nenhuma conexão persistente fora do `Conn` (`tools/leaks.js`) |
 
@@ -227,7 +229,7 @@ desligado volta para a janela larga com sidebar (e a bolinha H para abrir).
 - **Janela neon**: borda rosa com um brilho que respira devagar e um véu azul
   no alto; no cabeçalho, a marca do triângulo e o "HYGE" em degradê.
 - **Faixa do Início**: "Olá, <nome>" e o logo refeito em UI (triângulo neon
-  com miolo escuro, "HYGE" por cima, a bolinha e o brilho).
+  com miolo escuro, "HYGE" por cima, a bolinha, o brilho e a coruja).
 - **Detalhes que acendem**: switches ligados e sliders com brilho, botões e
   campos com contorno neon, tracinho antes dos títulos de seção, cartões com
   vidro, sub-aba ativa com brilho.
@@ -235,13 +237,18 @@ desligado volta para a janela larga com sidebar (e a bolinha H para abrir).
 - Peças em `src/30_kit/10_brand.lua` (`V8.Brand`). O Roblox não desenha
   triângulo: o contorno são 3 Frames girados de pontas redondas.
 
-**Usar a imagem do logo.** Suba em create.roblox.com › Development Items ›
-Decals e cole o ID no topo do script:
+**A coruja** já vem embutida no script (`assets/owl_128.png`, em base64 em
+`src/30_kit/11_owl.lua`): o painel grava em `HYGE/owl.png` e mostra pelo
+`getcustomasset` do executor, sem subir nada no Roblox. Onde essa função não
+existe (Studio, LocalScript, executor antigo), suba `assets/owl.png` em
+create.roblox.com › Development Items › Decals e cole o ID em
+`CONFIG.MascotId` — ele ganha da embutida. Trocar a coruja: substitua
+`assets/owl_128.png` (PNG transparente, ~128 px) e rode `npm run owl` e
+`npm run build`. Se ela não aparecer, o console diz o motivo.
 
-- `CONFIG.LogoId = "rbxassetid://..."` — a marca (ilha, cabeçalho,
-  novidades) vira a imagem no lugar do triângulo desenhado;
-- `CONFIG.MascotId = "rbxassetid://..."` — só a coruja (PNG com fundo
-  transparente): ela aparece sentada no triângulo da faixa do Início.
+**Usar a imagem do logo na marca.** `CONFIG.LogoId = "rbxassetid://..."`
+(Decal) troca o triângulo desenhado da ilha, do cabeçalho e das novidades
+pela imagem.
 
 ### O que a v9.3 trouxe (barras do HUD)
 

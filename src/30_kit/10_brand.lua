@@ -92,6 +92,59 @@ do
         end
         return theme, false
     end
+
+    -- base64 -> bytes (a coruja vem embutida assim: 30_kit/11_owl.lua).
+    -- Ignora quebras de linha e o "=" do fim. Lua puro: não depende do
+    -- executor ter base64.
+    B.FromBase64 = function(s)
+        local map = {}
+        local A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+        for i = 1, 64 do map[A:byte(i)] = i - 1 end
+        local out, n, acc, bits = {}, 0, 0, 0
+        for i = 1, #s do
+            local v = map[s:byte(i)]
+            if v then
+                acc = acc * 64 + v
+                bits = bits + 6
+                if bits >= 8 then
+                    bits = bits - 8
+                    local p = 2 ^ bits
+                    local byte = math.floor(acc / p)
+                    acc = acc - byte * p
+                    n = n + 1
+                    out[n] = string.char(byte)
+                end
+            end
+        end
+        return table.concat(out)
+    end
+
+    -- A CORUJA. Ordem:
+    --   1. CONFIG.MascotId (imagem sua no Roblox) — vale em qualquer lugar;
+    --   2. a coruja embutida (11_owl.lua): gravada em HYGE/owl.png e mostrada
+    --      pelo getcustomasset do executor — sem subir nada no Roblox;
+    --   3. nenhuma (executor sem getcustomasset/writefile, ou LocalScript).
+    -- Só grava o arquivo se ele não existir ou estiver diferente.
+    -- Devolve o endereço da imagem (ou nil) e de onde veio / por que não veio.
+    B.OWL_FILE = "HYGE/owl.png"
+    B.OwlImage = function()
+        if type(CONFIG.MascotId) == "string" and CONFIG.MascotId ~= "" then
+            return CONFIG.MascotId, "CONFIG.MascotId"
+        end
+        if type(B.OwlPng64) ~= "string" then return nil, "coruja não embutida" end
+        if typeof(getcustomasset) ~= "function" then
+            return nil, "executor sem getcustomasset (use CONFIG.MascotId)"
+        end
+        if not (V8.Disk and V8.Disk.Ok()) then return nil, "executor sem writefile" end
+        local png = B.FromBase64(B.OwlPng64)
+        if V8.Disk.Read(B.OWL_FILE) ~= png then
+            local ok, err = V8.Disk.Write(B.OWL_FILE, png)
+            if not ok then return nil, "não gravou " .. B.OWL_FILE .. ": " .. tostring(err) end
+        end
+        local ok, id = pcall(getcustomasset, B.OWL_FILE)
+        if ok and type(id) == "string" and id ~= "" then return id, B.OWL_FILE end
+        return nil, "getcustomasset falhou: " .. tostring(id)
+    end
 end
 -- [brand:end]
 
@@ -429,17 +482,24 @@ do
         sg.Thickness = 2
         sg.Transparency = 0.75
 
-        -- a coruja (opcional): sentada no canto de baixo à esquerda
-        if type(CONFIG.MascotId) == "string" and CONFIG.MascotId ~= "" then
+        -- a coruja: sentada no canto de baixo à esquerda do triângulo, como
+        -- no logo (B.OwlImage diz de onde ela vem)
+        local okO, img, from = pcall(B.OwlImage)
+        B.OwlFrom = okO and from or ("erro: " .. tostring(img))
+        if okO and img then
             local owl = Instance.new("ImageLabel")
+            owl.Name = "Owl"
             owl.AnchorPoint = Vector2.new(0.5, 1)
-            owl.Position = UDim2.new(0, 12, 1, 2)
-            owl.Size = UDim2.new(0, 38, 0, 38)
+            owl.Position = UDim2.new(0, 10, 1, 4)
+            owl.Size = UDim2.new(0, 44, 0, 44)
             owl.BackgroundTransparency = 1
-            owl.Image = CONFIG.MascotId
+            owl.Image = img
             owl.ScaleType = Enum.ScaleType.Fit
             owl.ZIndex = 8
             owl.Parent = logo
+            B.Owl = owl
+        else
+            Log("Coruja do logo fora da faixa do Início: " .. tostring(B.OwlFrom))
         end
 
         B.HeroFrame = hero

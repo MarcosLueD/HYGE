@@ -22,7 +22,7 @@ do
         W.Items = {
             { "gem",      "Tema HYGE", "Azul-marinho com rosa neon, as cores do logo. É o padrão agora; quem usava o Grafite passou para ele — os outros temas continuam em Configurações › Aparência." },
             { "layers",   "Janela neon", "Borda rosa com um brilho que respira devagar e um véu azul no alto. No cabeçalho, o triângulo do logo e o \"HYGE\" em degradê." },
-            { "home",     "Faixa do Início", "O logo refeito no topo do Início: triângulo neon, \"HYGE\" por cima, a bolinha e o brilho. A coruja aparece com CONFIG.MascotId." },
+            { "home",     "Faixa do Início", "O logo refeito no topo do Início: triângulo neon, \"HYGE\" por cima, a bolinha, o brilho e a coruja sentada no canto." },
             { "bolt",     "Detalhes que acendem", "Switches ligados e sliders brilham, botões têm contorno neon, títulos de seção ganham um tracinho e os cartões, um vidro." },
             { "signal",   "Ilha e dock", "As barras do HUD trocaram o neon azul pelo rosa do logo, em vidro índigo. Mesmos botões, mesmo lugar." },
         }

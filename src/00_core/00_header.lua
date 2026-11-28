@@ -8,8 +8,8 @@
         logo; quem estava no Grafite passa para ele uma vez
       * Janela com borda neon que "respira", veu azul no alto, marca do
         triangulo e "HYGE" em degrade no cabecalho
-      * Faixa do Inicio com o logo refeito em UI (V8.Brand); coruja opcional
-        por CONFIG.MascotId
+      * Faixa do Inicio com o logo refeito em UI (V8.Brand) e a coruja
+        (embutida; getcustomasset do executor ou CONFIG.MascotId)
       * Switches, sliders, botoes, titulos e sub-abas com brilho neon; ilha
         e dock em rosa neon sobre vidro indigo
 

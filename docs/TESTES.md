@@ -112,7 +112,8 @@ das cores; o desenho só dá para ver no jogo. Compare com a imagem do logo.
 | 3 | Cabeçalho | Topo da janela (modo dock) | Triângulo neon com H à esquerda do título da seção; "HYGE" em degradê rosa → lilás à direita, com contorno escuro e brilho | [ ] |
 | 4 | Triângulo | Olhe de perto a marca da ilha, do cabeçalho e da faixa do Início | Os três lados se encontram em cantos redondos (sem dente nem fresta); o miolo escuro não aparece em degraus fora do contorno | [ ] |
 | 5 | Faixa do Início | Início › Painel | Fundo no azul do logo; "Olá, <nome>" à esquerda; à direita o triângulo com miolo escuro, "HYGE" por cima passando das bordas, a bolinha escura e o brilho branco; o triângulo brilha devagar | [ ] |
-| 6 | Coruja | Suba só a coruja como Decal, cole em `CONFIG.MascotId`, rode | A coruja aparece sentada no canto de baixo do triângulo da faixa | [ ] |
+| 6 | Coruja | Rode pelo executor (sem mexer em nada) | A coruja aparece sentada no canto de baixo à esquerda do triângulo da faixa, com fundo transparente; existe `HYGE/owl.png` na pasta do executor. Se não aparecer, o console diz o motivo | [ ] |
+| 6b | Coruja por ID | Suba `assets/owl.png` como Decal, cole em `CONFIG.MascotId`, rode no Studio (LocalScript) | A coruja aparece do mesmo jeito | [ ] |
 | 7 | Detalhes | Personagem e Configurações | Switch ligado com brilho rosa; bolinha do slider com brilho e o preenchimento acendendo para a direita; botões com contorno rosa fino que acende no hover (texto escuro no hover); tracinho rosa antes de cada título de seção; sub-aba ativa com brilho | [ ] |
 | 8 | Outros temas | Configurações › Aparência: troque por todos | Borda, brilho, marca, "HYGE", tracinhos e switches trocam de cor juntos; a faixa do Início usa a cor de botão do tema (o azul do logo só no HYGE) | [ ] |
 | 9 | Animações desligadas | Configurações › Aparência › Animações desligado | O brilho para de respirar (fica parado) | [ ] |

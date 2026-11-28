@@ -32,7 +32,16 @@ estrutura, mesmos botões, mesmas posições e a mesma navegação.
   pílula branca.
 - **Faixa do Início** no lugar do "Welcome home": "Olá, <nome>" e o logo
   refeito em UI (triângulo, "HYGE" passando das bordas, bolinha e brilho), no
-  azul do logo. `CONFIG.MascotId` (novo) põe a coruja sentada no triângulo.
+  azul do logo, com a coruja sentada no canto do triângulo.
+
+### A coruja (`assets/`, `src/30_kit/11_owl.lua`, `tools/owl.js`)
+- Embutida no script: PNG de 128 px (28 KB) em base64, decodificado em Lua
+  puro, gravado em `HYGE/owl.png` (só quando muda) e mostrado pelo
+  `getcustomasset` do executor — sem subir nada no Roblox.
+- `CONFIG.MascotId` (novo) ganha da embutida: para o Studio / LocalScript /
+  executor sem `getcustomasset`, suba `assets/owl.png` (512 px) como Decal.
+- Sem coruja, o console diz o motivo. Trocar: `assets/owl_128.png` +
+  `npm run owl` + `npm run build`.
 
 ### Detalhes
 - Switch ligado e bolinha do slider com brilho; o preenchimento do slider
@@ -54,7 +63,9 @@ estrutura, mesmos botões, mesmas posições e a mesma navegação.
   ligando os vértices, tudo dentro da caixa), miolo sem fresta e escondido
   pelo contorno, comparação de versões, a troca única do tema, as mesmas
   chaves em todos os temas e contraste (texto 7:1, secundário e destaque
-  4.5:1) no tema HYGE, na faixa do Início e nas barras do HUD.
+  4.5:1) no tema HYGE, na faixa do Início e nas barras do HUD; coruja
+  (base64 em Lua = Node, embutida = `assets/owl_128.png` byte a byte e em
+  dia com o gerador, ordem MascotId → embutida → nenhuma, sem regravar à toa).
 - `docs/TESTES.md`: seção 4, o que conferir no jogo.
 
 ## v9.3

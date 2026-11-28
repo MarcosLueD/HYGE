@@ -29,9 +29,10 @@ local CONFIG = {
     -- Logo: suba a imagem em create.roblox.com > Development Items > Decals,
     -- copie o ID e cole aqui como "rbxassetid://SEU_ID". Vazio = logo em texto.
     LogoId    = "",
-    -- v9.4: a coruja do logo. Suba só a coruja (PNG com fundo transparente)
-    -- do mesmo jeito e cole o ID aqui: ela aparece sentada no triângulo da
-    -- faixa do Início, como no logo. Vazio = sem coruja.
+    -- v9.4: a coruja do logo, sentada no triângulo da faixa do Início. Ela já
+    -- vem embutida no script (assets/owl_128.png) e aparece sozinha em
+    -- executor com getcustomasset. Para ela aparecer também sem isso (Studio,
+    -- LocalScript), suba assets/owl.png como Decal e cole o ID aqui.
     MascotId  = "",
 
     -- v8.1: convite do Discord (botão da Home e comando 'discord'). Vazio = o

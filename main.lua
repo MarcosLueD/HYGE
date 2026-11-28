@@ -1,7 +1,7 @@
 -- =============================================================================
 -- HYGE v9.4 — ARQUIVO GERADO, NÃO EDITE AQUI.
 -- Fonte: src/   ·   gerar de novo: npm run build  (ou: node build.js)
--- build: 0713e5c62391
+-- build: 4a1a029c7f45
 -- =============================================================================
 --[[
 ================================================================================
@@ -13,8 +13,8 @@
         logo; quem estava no Grafite passa para ele uma vez
       * Janela com borda neon que "respira", veu azul no alto, marca do
         triangulo e "HYGE" em degrade no cabecalho
-      * Faixa do Inicio com o logo refeito em UI (V8.Brand); coruja opcional
-        por CONFIG.MascotId
+      * Faixa do Inicio com o logo refeito em UI (V8.Brand) e a coruja
+        (embutida; getcustomasset do executor ou CONFIG.MascotId)
       * Switches, sliders, botoes, titulos e sub-abas com brilho neon; ilha
         e dock em rosa neon sobre vidro indigo
 
@@ -142,9 +142,10 @@ local CONFIG = {
     -- Logo: suba a imagem em create.roblox.com > Development Items > Decals,
     -- copie o ID e cole aqui como "rbxassetid://SEU_ID". Vazio = logo em texto.
     LogoId    = "",
-    -- v9.4: a coruja do logo. Suba só a coruja (PNG com fundo transparente)
-    -- do mesmo jeito e cole o ID aqui: ela aparece sentada no triângulo da
-    -- faixa do Início, como no logo. Vazio = sem coruja.
+    -- v9.4: a coruja do logo, sentada no triângulo da faixa do Início. Ela já
+    -- vem embutida no script (assets/owl_128.png) e aparece sozinha em
+    -- executor com getcustomasset. Para ela aparecer também sem isso (Studio,
+    -- LocalScript), suba assets/owl.png como Decal e cole o ID aqui.
     MascotId  = "",
 
     -- v8.1: convite do Discord (botão da Home e comando 'discord'). Vazio = o
@@ -831,7 +832,7 @@ winShadow.SliceCenter = Rect.new(49, 49, 450, 450)
 winShadow.ZIndex = -1
 winShadow.Parent = Window
 
-V8.Mod("src/10_ui/01_toasts.lua", 834, 976, function() --------------------------------------------------------------------------------
+V8.Mod("src/10_ui/01_toasts.lua", 835, 977, function() --------------------------------------------------------------------------------
 -- TOASTS  (ícone, categoria, barra de duração, fechar, limite de 4)
 --------------------------------------------------------------------------------
 do
@@ -975,7 +976,7 @@ end
 end
 
 end)
-V8.Mod("src/10_ui/02_console.lua", 978, 1197, function() --------------------------------------------------------------------------------
+V8.Mod("src/10_ui/02_console.lua", 979, 1198, function() --------------------------------------------------------------------------------
 -- CONSOLE / LOG  (categorias, filtro, limpar, copiar — incremental)
 --------------------------------------------------------------------------------
 do
@@ -3611,7 +3612,7 @@ local function CycleSpectate(dir)
     StartSpectate(list[idx])
 end
 
-V8.Mod("src/20_features/08_spectate_hud.lua", 3614, 3683, function() --------------------------------------------------------------------------------
+V8.Mod("src/20_features/08_spectate_hud.lua", 3615, 3684, function() --------------------------------------------------------------------------------
 -- HUD DE SPECTATE (fora da janela, funciona com o painel fechado)
 --------------------------------------------------------------------------------
 do
@@ -3682,7 +3683,7 @@ do
     SpectateHud = hud
 end
 end)
-V8.Mod("src/20_features/09_body.lua", 3685, 3830, function() --------------------------------------------------------------------------------
+V8.Mod("src/20_features/09_body.lua", 3686, 3831, function() --------------------------------------------------------------------------------
 -- v8.1 — ANTI-FALL e ANTI-GRAVIDADE (seção Personagem)
 --
 -- Anti-Fall, três camadas, tudo no SEU personagem:
@@ -3829,7 +3830,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/20_features/10_wallwalk.lua", 3832, 4111, function() --------------------------------------------------------------------------------
+V8.Mod("src/20_features/10_wallwalk.lua", 3833, 4112, function() --------------------------------------------------------------------------------
 -- v8.1 — WALK ON WALLS (seção Troll)
 --
 -- O Humanoid só sabe andar com o "para cima" do mundo, então aqui o painel
@@ -4110,7 +4111,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/20_features/11_clicktp.lua", 4113, 4166, function() --------------------------------------------------------------------------------
+V8.Mod("src/20_features/11_clicktp.lua", 4114, 4167, function() --------------------------------------------------------------------------------
 -- v8.2 — CTRL + CLIQUE TELEPORTA (Personagem › Movimento › Teleporte)
 -- Com a função ligada, Ctrl + clique esquerdo leva o personagem até o ponto do
 -- mapa embaixo do mouse. Clique em cima de GUI (painel, chat) não conta: o
@@ -4678,7 +4679,7 @@ local function TagChip(parent, text, colorKey)
     return c
 end
 
-V8.Mod("src/30_kit/01_icons.lua", 4681, 4798, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/01_icons.lua", 4682, 4799, function() --------------------------------------------------------------------------------
 -- ÍCONES VETORIAIS
 -- Sem asset: cada ícone é um punhado de Frames posicionados numa grade 24x24 e
 -- escalados. shape = { x, y, w, h, rot, corner, outline }
@@ -4797,7 +4798,7 @@ do
     end
 end
 end)
-V8.Mod("src/30_kit/02_topbar_chips.lua", 4800, 4879, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/02_topbar_chips.lua", 4801, 4880, function() --------------------------------------------------------------------------------
 -- CHIPS DA TOP BAR
 -- Substitui a linha de texto "FPS ... • PING ..." por chips com ícone.
 -- Reaproveita o mesmo Every(0.5) que já existia (nenhum loop novo): o scheduler
@@ -4878,7 +4879,7 @@ do
     end
 end
 end)
-V8.Mod("src/30_kit/03_drone_hud.lua", 4881, 5268, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/03_drone_hud.lua", 4882, 5269, function() --------------------------------------------------------------------------------
 -- DRONE HUD (overlay de câmera de drone)
 --
 -- Incremental: NÃO toca no movimento do drone. O toggle existente só chama
@@ -5267,7 +5268,7 @@ do
     end
 end
 end)
-V8.Mod("src/30_kit/04_net.lua", 5270, 5499, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/04_net.lua", 5271, 5500, function() --------------------------------------------------------------------------------
 -- v8.1 — REDE E DISCO (helpers do executor)
 --
 -- O Roblox não deixa LocalScript fazer HTTP. Executores expõem request()
@@ -5498,7 +5499,7 @@ do
     end
 end
 end)
-V8.Mod("src/30_kit/05_playtime.lua", 5501, 5998, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/05_playtime.lua", 5502, 5999, function() --------------------------------------------------------------------------------
 -- v8.1 — TEMPO DE JOGO + COSMÉTICOS (base da Playtime Shop)
 --
 -- Moeda da loja = tempo com o HYGE aberto: 1 ponto por minuto. O total vai em
@@ -5997,7 +5998,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/30_kit/06_animpack.lua", 6000, 6524, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/06_animpack.lua", 6001, 6525, function() --------------------------------------------------------------------------------
 -- v8.2 — PACOTES DE ANIMAÇÃO (motor; a UI fica em 40_tabs/02_movement_pack.lua)
 --
 -- Um pacote (bundle) do catálogo é uma lista de itens: Idle, Walk, Run, Jump,
@@ -6523,7 +6524,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/30_kit/07_sha256.lua", 6526, 6619, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/07_sha256.lua", 6527, 6620, function() --------------------------------------------------------------------------------
 -- v9.1 — SHA-256 (integridade da atualização)
 -- A atualização do painel (50_v8/09_update.lua) confere o main.lua baixado
 -- contra o manifest.json do repositório antes de trocar qualquer coisa.
@@ -6618,7 +6619,7 @@ end
     end
 end
 end)
-V8.Mod("src/30_kit/08_profile_tx.lua", 6621, 6782, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/08_profile_tx.lua", 6622, 6783, function() --------------------------------------------------------------------------------
 -- v9.1 — TROCA SEGURA DE PERFIL (usado por 50_v8/10_profiles.lua)
 -- Um perfil nunca deixa o painel pela metade:
 --   1. VALIDA tudo antes de mexer em qualquer coisa (tipos, números finitos,
@@ -6781,7 +6782,7 @@ do
     end
 end
 end)
-V8.Mod("src/30_kit/09_hud.lua", 6784, 6946, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/09_hud.lua", 6785, 6947, function() --------------------------------------------------------------------------------
 -- v9.3 — ESTILO DAS BARRAS DO HUD
 -- Um visual só para as barras que ficam por cima do jogo: a ilha do topo
 -- (status), o dock (navegação), a alça de recolher o dock e a moldura atrás
@@ -6945,7 +6946,7 @@ do
     end
 end
 end)
-V8.Mod("src/30_kit/10_brand.lua", 6948, 7421, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/10_brand.lua", 6949, 7482, function() --------------------------------------------------------------------------------
 -- v9.4 — IDENTIDADE VISUAL (o logo dentro do painel)
 -- O logo: fundo azul, triângulo azul-marinho com contorno rosa neon, "HYGE"
 -- em rosa com brilho e a coruja. Peças reutilizáveis, todas em V8.Brand:
@@ -7038,6 +7039,59 @@ do
             return B.NEW_DEFAULT, true
         end
         return theme, false
+    end
+
+    -- base64 -> bytes (a coruja vem embutida assim: 30_kit/11_owl.lua).
+    -- Ignora quebras de linha e o "=" do fim. Lua puro: não depende do
+    -- executor ter base64.
+    B.FromBase64 = function(s)
+        local map = {}
+        local A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+        for i = 1, 64 do map[A:byte(i)] = i - 1 end
+        local out, n, acc, bits = {}, 0, 0, 0
+        for i = 1, #s do
+            local v = map[s:byte(i)]
+            if v then
+                acc = acc * 64 + v
+                bits = bits + 6
+                if bits >= 8 then
+                    bits = bits - 8
+                    local p = 2 ^ bits
+                    local byte = math.floor(acc / p)
+                    acc = acc - byte * p
+                    n = n + 1
+                    out[n] = string.char(byte)
+                end
+            end
+        end
+        return table.concat(out)
+    end
+
+    -- A CORUJA. Ordem:
+    --   1. CONFIG.MascotId (imagem sua no Roblox) — vale em qualquer lugar;
+    --   2. a coruja embutida (11_owl.lua): gravada em HYGE/owl.png e mostrada
+    --      pelo getcustomasset do executor — sem subir nada no Roblox;
+    --   3. nenhuma (executor sem getcustomasset/writefile, ou LocalScript).
+    -- Só grava o arquivo se ele não existir ou estiver diferente.
+    -- Devolve o endereço da imagem (ou nil) e de onde veio / por que não veio.
+    B.OWL_FILE = "HYGE/owl.png"
+    B.OwlImage = function()
+        if type(CONFIG.MascotId) == "string" and CONFIG.MascotId ~= "" then
+            return CONFIG.MascotId, "CONFIG.MascotId"
+        end
+        if type(B.OwlPng64) ~= "string" then return nil, "coruja não embutida" end
+        if typeof(getcustomasset) ~= "function" then
+            return nil, "executor sem getcustomasset (use CONFIG.MascotId)"
+        end
+        if not (V8.Disk and V8.Disk.Ok()) then return nil, "executor sem writefile" end
+        local png = B.FromBase64(B.OwlPng64)
+        if V8.Disk.Read(B.OWL_FILE) ~= png then
+            local ok, err = V8.Disk.Write(B.OWL_FILE, png)
+            if not ok then return nil, "não gravou " .. B.OWL_FILE .. ": " .. tostring(err) end
+        end
+        local ok, id = pcall(getcustomasset, B.OWL_FILE)
+        if ok and type(id) == "string" and id ~= "" then return id, B.OWL_FILE end
+        return nil, "getcustomasset falhou: " .. tostring(id)
     end
 end
 -- [brand:end]
@@ -7376,17 +7430,24 @@ do
         sg.Thickness = 2
         sg.Transparency = 0.75
 
-        -- a coruja (opcional): sentada no canto de baixo à esquerda
-        if type(CONFIG.MascotId) == "string" and CONFIG.MascotId ~= "" then
+        -- a coruja: sentada no canto de baixo à esquerda do triângulo, como
+        -- no logo (B.OwlImage diz de onde ela vem)
+        local okO, img, from = pcall(B.OwlImage)
+        B.OwlFrom = okO and from or ("erro: " .. tostring(img))
+        if okO and img then
             local owl = Instance.new("ImageLabel")
+            owl.Name = "Owl"
             owl.AnchorPoint = Vector2.new(0.5, 1)
-            owl.Position = UDim2.new(0, 12, 1, 2)
-            owl.Size = UDim2.new(0, 38, 0, 38)
+            owl.Position = UDim2.new(0, 10, 1, 4)
+            owl.Size = UDim2.new(0, 44, 0, 44)
             owl.BackgroundTransparency = 1
-            owl.Image = CONFIG.MascotId
+            owl.Image = img
             owl.ScaleType = Enum.ScaleType.Fit
             owl.ZIndex = 8
             owl.Parent = logo
+            B.Owl = owl
+        else
+            Log("Coruja do logo fora da faixa do Início: " .. tostring(B.OwlFrom))
         end
 
         B.HeroFrame = hero
@@ -7420,7 +7481,390 @@ do
     end)
 end
 end)
-V8.Mod("src/40_tabs/00_home.lua", 7423, 7757, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/11_owl.lua", 7484, 7865, function() --------------------------------------------------------------------------------
+-- v9.4 — A CORUJA DO LOGO (assets/owl_128.png em base64)
+-- ARQUIVO GERADO por tools/owl.js: para trocar a coruja, troque
+-- assets/owl_128.png e rode npm run owl (depois npm run build).
+-- O painel grava este PNG em HYGE/owl.png e mostra pelo getcustomasset do
+-- executor (V8.Brand.OwlImage). Sem essa função: CONFIG.MascotId.
+--------------------------------------------------------------------------------
+do
+    V8.Brand.OwlPng64 = [[
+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]]
+end
+end)
+V8.Mod("src/40_tabs/00_home.lua", 7867, 8201, function() --------------------------------------------------------------------------------
 -- ABA HOME (dashboard)
 --------------------------------------------------------------------------------
 do
@@ -7756,7 +8200,7 @@ do
     end)
 end
 end)
-V8.Mod("src/40_tabs/01_home_dashboard.lua", 7759, 8341, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/01_home_dashboard.lua", 8203, 8785, function() --------------------------------------------------------------------------------
 -- v8.0 — DASHBOARD DA HOME (header + relogio, tira de status, card do jogador
 -- com chat rapido e Friend Activity). Tudo pendurado em V8.Dash: zero locais
 -- novos no chunk principal. Entra DEPOIS de 40_tabs/00_home.lua no build.
@@ -8340,7 +8784,7 @@ do
     pcall(D.Tick)
 end
 end)
-V8.Mod("src/40_tabs/01_home_server.lua", 8343, 8616, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/01_home_server.lua", 8787, 9060, function() --------------------------------------------------------------------------------
 -- v8.1 — INÍCIO: MAPA ATUAL + PERFIL
 -- Mapa: nome do jogo, Place ID, Job ID e jogadores, com os botões rápidos
 -- REJOIN (volta para este servidor), TROCAR SERVIDOR (outro servidor público
@@ -8615,7 +9059,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/02_movement.lua", 8618, 8950, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/02_movement.lua", 9062, 9394, function() --------------------------------------------------------------------------------
 -- ABA MOVEMENT
 --------------------------------------------------------------------------------
 do
@@ -8949,7 +9393,7 @@ do
     RenderWaypoints()
 end
 end)
-V8.Mod("src/40_tabs/02_movement_pack.lua", 8952, 9137, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/02_movement_pack.lua", 9396, 9581, function() --------------------------------------------------------------------------------
 -- v8.2 — CARTÃO "PACOTE DE ANIMAÇÃO" (Personagem › Movimento)
 -- Cole o ID ou o link de um pacote do catálogo; o painel lê as animações dele
 -- (V8.Pack, 30_kit/06_animpack.lua) e guarda na lista. Em cada pacote:
@@ -9136,7 +9580,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/03_visuals.lua", 9139, 9232, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/03_visuals.lua", 9583, 9676, function() --------------------------------------------------------------------------------
 -- ABA VISUALS
 --------------------------------------------------------------------------------
 do
@@ -9231,7 +9675,7 @@ do
         .. "a TeamColor tem prioridade.", 10)
 end
 end)
-V8.Mod("src/40_tabs/04_players.lua", 9234, 9478, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/04_players.lua", 9678, 9922, function() --------------------------------------------------------------------------------
 -- ABA PLAYERS
 --------------------------------------------------------------------------------
 do
@@ -9477,7 +9921,7 @@ do
     RebuildPlayerRows()
 end
 end)
-V8.Mod("src/40_tabs/05_moderation.lua", 9480, 9661, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/05_moderation.lua", 9924, 10105, function() --------------------------------------------------------------------------------
 -- ABA MODERATION
 --------------------------------------------------------------------------------
 do
@@ -9660,7 +10104,7 @@ do
     UpdateSelectedInfo()
 end
 end)
-V8.Mod("src/40_tabs/06_server.lua", 9663, 9870, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/06_server.lua", 10107, 10314, function() --------------------------------------------------------------------------------
 -- ABA SERVER
 --------------------------------------------------------------------------------
 do
@@ -9869,7 +10313,7 @@ do
     UpdateServerInfo()
 end
 end)
-V8.Mod("src/40_tabs/07_emotes.lua", 9872, 10464, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/07_emotes.lua", 10316, 10908, function() --------------------------------------------------------------------------------
 -- ABA EMOTES (catálogo pesquisável + tocar por ID + favoritos)
 --
 -- Limitação do Roblox, não do painel: o Animator só carrega animação cujo
@@ -10463,7 +10907,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/08_settings.lua", 10466, 10906, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/08_settings.lua", 10910, 11350, function() --------------------------------------------------------------------------------
 -- ABA SETTINGS
 --------------------------------------------------------------------------------
 do
@@ -10905,7 +11349,7 @@ do
     end)
 end
 end)
-V8.Mod("src/40_tabs/09_shop.lua", 10908, 11231, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/09_shop.lua", 11352, 11675, function() --------------------------------------------------------------------------------
 -- v8.1 — PLAYTIME SHOP (ícone de sacola do dock)
 -- Loja do próprio painel paga com tempo de jogo: 1 ponto por minuto com o HYGE
 -- aberto (V8.Play, 30_kit/05_playtime.lua). Categorias: All, Ranks, Icons,
@@ -11230,7 +11674,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/10_scripts.lua", 11233, 11307, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/10_scripts.lua", 11677, 11751, function() --------------------------------------------------------------------------------
 -- v8.0 — ABA SCRIPTS (ícone de terminal do dock)
 -- O console de log sai do rodapé da janela e passa a morar aqui, ocupando a
 -- aba inteira, com uma linha de comando embaixo (Enter executa, ↑/↓ histórico).
@@ -11306,7 +11750,7 @@ do
     if V8.CompactRow then V8.CompactRow.Visible = false end
 end
 end)
-V8.Mod("src/40_tabs/11_chat.lua", 11309, 11437, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/11_chat.lua", 11753, 11881, function() --------------------------------------------------------------------------------
 -- v8.0 — ABA CHAT (balão do dock)
 -- Feed do chat DESTE servidor + enviar no chat do jogo + privado pelo Remote.
 -- Mostra só o que o seu cliente já recebe do Roblox: nenhuma mensagem é
@@ -11436,7 +11880,7 @@ do
     status.Text = "Nenhuma mensagem ainda   ·   " .. mode
 end
 end)
-V8.Mod("src/40_tabs/12_troll.lua", 11439, 11634, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/12_troll.lua", 11883, 12078, function() --------------------------------------------------------------------------------
 -- v8.1 — SEÇÃO TROLL (ícone de máscara do dock)
 -- * Walk on Walls (20_features/10_wallwalk.lua): roda no SEU personagem, então
 --   funciona em qualquer jogo — e os outros veem você andando na parede.
@@ -11633,7 +12077,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/13_hychat.lua", 11636, 12016, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/13_hychat.lua", 12080, 12460, function() --------------------------------------------------------------------------------
 -- v8.1 — CHAT HYGE (Chat › HYGE)
 -- Conversa entre quem usa o HYGE: sala "Este servidor" (mesmo JobId) e sala
 -- "Global" (todos os servidores). Dois clientes Roblox não falam direto um
@@ -12015,7 +12459,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/00_dock.lua", 12018, 12729, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/00_dock.lua", 12462, 13173, function() --------------------------------------------------------------------------------
 -- v8.0 — DOCK (navegação principal)
 -- Barra solta no rodapé da TELA, visível mesmo com o painel fechado (é ela que
 -- abre o painel; a bolinha "H" só aparece no modo sidebar). v8.1: 8 seções:
@@ -12728,7 +13172,7 @@ do
     K.Apply(SET.Dock)
 end
 end)
-V8.Mod("src/50_v8/01_shell.lua", 12731, 13160, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/01_shell.lua", 13175, 13604, function() --------------------------------------------------------------------------------
 -- v8.0 — SHELL (layout novo)
 -- NAO recria a janela: reconfigura as instancias que o engine ja criou.
 -- Dois modos, escolhidos por SET.Dock (Ajustes › Navegação):
@@ -13159,7 +13603,7 @@ do
     end
 end
 end)
-V8.Mod("src/50_v8/02_situations.lua", 13162, 13501, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/02_situations.lua", 13606, 13945, function() --------------------------------------------------------------------------------
 -- V8.0 / FASE 1 — SISTEMA DE SITUAÇÕES
 -- Um clique troca o modo de operação inteiro: liga o que pertence à situação
 -- e DESLIGA o que não pertence. Cards no Dashboard + keybind por situação.
@@ -13500,7 +13944,7 @@ do
     S.Render()
 end
 end)
-V8.Mod("src/50_v8/03_persist.lua", 13503, 14111, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/03_persist.lua", 13947, 14555, function() --------------------------------------------------------------------------------
 -- V8.0 / FASE 1 — PERSISTÊNCIA (HYGE/config.json)
 -- Salva/carrega keybinds, aparência, comportamento, velocidades, opções de ESP,
 -- waypoints, favoritos de emote, notas e a última situação.
@@ -14110,7 +14554,7 @@ do
     end
 end
 end)
-V8.Mod("src/50_v8/04_search.lua", 14113, 14571, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/04_search.lua", 14557, 15015, function() --------------------------------------------------------------------------------
 -- V8.0 / FASE 1 — BUSCA GLOBAL (Ctrl+K)
 -- Overlay único que pesquisa situações, funções, jogadores, waypoints e
 -- comandos. Enter executa o item selecionado; ↑/↓ navegam; Esc fecha.
@@ -14570,7 +15014,7 @@ do
     end
 end
 end)
-V8.Mod("src/50_v8/05_island.lua", 14573, 14871, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/05_island.lua", 15017, 15315, function() --------------------------------------------------------------------------------
 -- v8.0 — ILHA NO TOPO DA TELA
 -- Pílula fixa no alto, centralizada: logo, hora, FPS e ping — à vista mesmo
 -- com o painel fechado. Clicar abre/fecha o painel.
@@ -14870,7 +15314,7 @@ do
     pcall(I.Update, State.Fps, nil)
 end
 end)
-V8.Mod("src/50_v8/06_auto.lua", 14873, 14955, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/06_auto.lua", 15317, 15399, function() --------------------------------------------------------------------------------
 -- v8.1 — RECURSOS AUTOMÁTICOS (Configurações › Ajustes › Automático)
 -- * escolha quais funções ligam sozinhas toda vez que o painel carrega
 --   (SET.Auto, vai na config em disco). O BootStep "Automático" roda depois do
@@ -14954,7 +15398,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/07_mobile.lua", 14957, 15178, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/07_mobile.lua", 15401, 15622, function() --------------------------------------------------------------------------------
 -- v8.2 — CELULAR (botões na tela + janela que cabe)
 -- * Botões na tela (SET.TouchHud; padrão: ligado em aparelho com toque):
 --   FLY liga/desliga o voo; com ele ligado aparecem SUBIR, DESCER e 2x.
@@ -15177,7 +15621,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/08_quests.lua", 15180, 15444, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/08_quests.lua", 15624, 15888, function() --------------------------------------------------------------------------------
 -- v8.2 — MISSÕES E BÔNUS DIÁRIO (Playtime Shop › Missões de hoje)
 -- Mais um jeito de ganhar pontos além do 1/minuto:
 --   * bônus diário: na primeira vez que o painel abre no dia. Dias seguidos
@@ -15443,7 +15887,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/09_update.lua", 15446, 15705, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/09_update.lua", 15890, 16149, function() --------------------------------------------------------------------------------
 -- v8.2 — ATUALIZAÇÃO (Configurações › Ajustes › Atualização)
 -- Confere se existe um main.lua mais novo no endereço de atualização:
 --   * aberto pelo loader.lua: o loader conta qual build ele rodou
@@ -15704,7 +16148,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/10_profiles.lua", 15707, 16145, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/10_profiles.lua", 16151, 16589, function() --------------------------------------------------------------------------------
 -- v9.0 — PERFIS (Configurações › Dados › Perfis)
 -- Um perfil é o painel inteiro guardado com um nome: tema, tamanho, teclas,
 -- macros, velocidades, opções de ESP, favoritos, ajustes e as funções que
@@ -16144,7 +16588,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/11_notify.lua", 16147, 16483, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/11_notify.lua", 16591, 16927, function() --------------------------------------------------------------------------------
 -- v9.0 — CENTRAL DE NOTIFICAÇÕES
 -- Todo Toast passa a ficar guardado (os últimos 60). O sino na ilha do topo
 -- mostra quantos chegaram desde a última olhada; clicar abre a lista.
@@ -16482,7 +16926,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/12_colors.lua", 16485, 16647, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/12_colors.lua", 16929, 17091, function() --------------------------------------------------------------------------------
 -- v9.0 — COR PERSONALIZADA (Configurações › Visual)
 -- Tema "Personalizado": a base escura do Grafite levemente tingida + a cor de
 -- destaque que você escolher (matiz 0–360° e intensidade). USAR ESTA COR
@@ -16646,7 +17090,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/13_macros.lua", 16649, 16910, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/13_macros.lua", 17093, 17354, function() --------------------------------------------------------------------------------
 -- v9.0 — MACROS DE TECLADO (Configurações › Teclas › Macros de teclado)
 -- Uma tecla roda qualquer comando da barra (;) — "tp joao", "sit caça",
 -- "flyspeed 200", "theme rosa"... Vários de uma vez: separe com &&
@@ -16909,7 +17353,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/14_diag.lua", 16912, 17223, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/14_diag.lua", 17356, 17667, function() --------------------------------------------------------------------------------
 -- v9.0 — DIAGNÓSTICO (Configurações › Sistema › Diagnóstico)
 -- Num lugar só: o que este executor suporta, quanto o boot demorou, qual
 -- módulo falhou (e em que linha do src/), memória, FPS/ping e os últimos
@@ -17222,7 +17666,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/15_news.lua", 17225, 17436, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/15_news.lua", 17669, 17880, function() --------------------------------------------------------------------------------
 -- v9.0 — NOVIDADES / BOAS-VINDAS
 -- Na primeira vez que uma versão nova abre, aparece um cartão com o que
 -- mudou. Quem nunca usou o HYGE (sem config salva) vê os primeiros passos.
@@ -17246,7 +17690,7 @@ do
         W.Items = {
             { "gem",      "Tema HYGE", "Azul-marinho com rosa neon, as cores do logo. É o padrão agora; quem usava o Grafite passou para ele — os outros temas continuam em Configurações › Aparência." },
             { "layers",   "Janela neon", "Borda rosa com um brilho que respira devagar e um véu azul no alto. No cabeçalho, o triângulo do logo e o \"HYGE\" em degradê." },
-            { "home",     "Faixa do Início", "O logo refeito no topo do Início: triângulo neon, \"HYGE\" por cima, a bolinha e o brilho. A coruja aparece com CONFIG.MascotId." },
+            { "home",     "Faixa do Início", "O logo refeito no topo do Início: triângulo neon, \"HYGE\" por cima, a bolinha, o brilho e a coruja sentada no canto." },
             { "bolt",     "Detalhes que acendem", "Switches ligados e sliders brilham, botões têm contorno neon, títulos de seção ganham um tracinho e os cartões, um vidro." },
             { "signal",   "Ilha e dock", "As barras do HUD trocaram o neon azul pelo rosa do logo, em vidro índigo. Mesmos botões, mesmo lugar." },
         }
@@ -17435,7 +17879,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/19_settings_nav.lua", 17438, 17619, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/19_settings_nav.lua", 17882, 18063, function() --------------------------------------------------------------------------------
 -- v9.0 — AJUSTES ORGANIZADOS (Configurações › Ajustes)
 -- A aba tinha ~20 cartões numa rolagem só. Agora, no topo:
 --   * categorias em pílula: Tudo · Geral · Teclas · Visual · Dados · Sistema
@@ -17653,7 +18097,7 @@ AddNav("Scripts", 11)
 AddNav("HyChat", 12)      -- v8.1
 AddNav("Chat", 13)
 
-V8.Mod("src/90_runtime/01_commands.lua", 17656, 18402, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/01_commands.lua", 18100, 18846, function() --------------------------------------------------------------------------------
 -- BARRA DE COMANDOS (histórico, autocomplete, aliases)
 --------------------------------------------------------------------------------
 do
@@ -18401,7 +18845,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/02_window_ctl.lua", 18404, 18620, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/02_window_ctl.lua", 18848, 19064, function() --------------------------------------------------------------------------------
 -- ORB FLUTUANTE
 --------------------------------------------------------------------------------
 do
@@ -18619,7 +19063,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/03_input.lua", 18622, 18771, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/03_input.lua", 19066, 19215, function() --------------------------------------------------------------------------------
 -- INPUT GLOBAL (teclas)
 --------------------------------------------------------------------------------
 -- v8.0: teclas que cada modo usa para se mover. Com o modo ligado, um atalho
@@ -18770,7 +19214,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/04_scheduler.lua", 18773, 18879, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/04_scheduler.lua", 19217, 19323, function() --------------------------------------------------------------------------------
 -- SCHEDULER ÚNICO (um Heartbeat para todo o painel)
 --------------------------------------------------------------------------------
 do
@@ -18878,7 +19322,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/05_events.lua", 18881, 18989, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/05_events.lua", 19325, 19433, function() --------------------------------------------------------------------------------
 -- RESPAWN: reaplica o que estava ligado (e avisa o que não deu)
 --------------------------------------------------------------------------------
 Conn.CharAdded = LocalPlayer.CharacterAdded:Connect(function(char)
@@ -18988,7 +19432,7 @@ end)
 --------------------------------------------------------------------------------
 
 end)
-V8.Mod("src/90_runtime/06_unload.lua", 18991, 19087, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/06_unload.lua", 19435, 19531, function() --------------------------------------------------------------------------------
 -- UNLOAD (desfaz tudo)
 --------------------------------------------------------------------------------
 Unload = function()
@@ -19086,7 +19530,7 @@ pcall(function()
 end)
 
 end)
-V8.Mod("src/90_runtime/07_boot.lua", 19089, 19175, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/07_boot.lua", 19533, 19619, function() --------------------------------------------------------------------------------
 -- BOOT
 --------------------------------------------------------------------------------
 do
@@ -19174,4 +19618,4 @@ do
     end
 end
 end)
-V8.SrcMap = { { "src/00_core/00_header.lua", 6, 113 }, { "src/00_core/01_config.lua", 114, 228 }, { "src/00_core/02_theme.lua", 229, 356 }, { "src/00_core/03_bootstrap.lua", 357, 434 }, { "src/00_core/04_state.lua", 435, 742 }, { "src/00_core/05_helpers.lua", 743, 784 }, { "src/10_ui/00_window.lua", 785, 833 }, { "src/10_ui/01_toasts.lua", 834, 977 }, { "src/10_ui/02_console.lua", 978, 1198 }, { "src/10_ui/03_topbar_sidebar.lua", 1199, 1344 }, { "src/10_ui/04_factory.lua", 1345, 1680 }, { "src/10_ui/05_toggles_keybinds.lua", 1681, 2001 }, { "src/20_features/00_fly.lua", 2002, 2430 }, { "src/20_features/01_character.lua", 2431, 2562 }, { "src/20_features/02_esp.lua", 2563, 2889 }, { "src/20_features/03_world.lua", 2890, 2961 }, { "src/20_features/04_freecam.lua", 2962, 3043 }, { "src/20_features/05_drone.lua", 3044, 3160 }, { "src/20_features/06_actions.lua", 3161, 3563 }, { "src/20_features/07_spectate.lua", 3564, 3613 }, { "src/20_features/08_spectate_hud.lua", 3614, 3684 }, { "src/20_features/09_body.lua", 3685, 3831 }, { "src/20_features/10_wallwalk.lua", 3832, 4112 }, { "src/20_features/11_clicktp.lua", 4113, 4167 }, { "src/30_kit/00_widgets.lua", 4168, 4680 }, { "src/30_kit/01_icons.lua", 4681, 4799 }, { "src/30_kit/02_topbar_chips.lua", 4800, 4880 }, { "src/30_kit/03_drone_hud.lua", 4881, 5269 }, { "src/30_kit/04_net.lua", 5270, 5500 }, { "src/30_kit/05_playtime.lua", 5501, 5999 }, { "src/30_kit/06_animpack.lua", 6000, 6525 }, { "src/30_kit/07_sha256.lua", 6526, 6620 }, { "src/30_kit/08_profile_tx.lua", 6621, 6783 }, { "src/30_kit/09_hud.lua", 6784, 6947 }, { "src/30_kit/10_brand.lua", 6948, 7422 }, { "src/40_tabs/00_home.lua", 7423, 7758 }, { "src/40_tabs/01_home_dashboard.lua", 7759, 8342 }, { "src/40_tabs/01_home_server.lua", 8343, 8617 }, { "src/40_tabs/02_movement.lua", 8618, 8951 }, { "src/40_tabs/02_movement_pack.lua", 8952, 9138 }, { "src/40_tabs/03_visuals.lua", 9139, 9233 }, { "src/40_tabs/04_players.lua", 9234, 9479 }, { "src/40_tabs/05_moderation.lua", 9480, 9662 }, { "src/40_tabs/06_server.lua", 9663, 9871 }, { "src/40_tabs/07_emotes.lua", 9872, 10465 }, { "src/40_tabs/08_settings.lua", 10466, 10907 }, { "src/40_tabs/09_shop.lua", 10908, 11232 }, { "src/40_tabs/10_scripts.lua", 11233, 11308 }, { "src/40_tabs/11_chat.lua", 11309, 11438 }, { "src/40_tabs/12_troll.lua", 11439, 11635 }, { "src/40_tabs/13_hychat.lua", 11636, 12017 }, { "src/50_v8/00_dock.lua", 12018, 12730 }, { "src/50_v8/01_shell.lua", 12731, 13161 }, { "src/50_v8/02_situations.lua", 13162, 13502 }, { "src/50_v8/03_persist.lua", 13503, 14112 }, { "src/50_v8/04_search.lua", 14113, 14572 }, { "src/50_v8/05_island.lua", 14573, 14872 }, { "src/50_v8/06_auto.lua", 14873, 14956 }, { "src/50_v8/07_mobile.lua", 14957, 15179 }, { "src/50_v8/08_quests.lua", 15180, 15445 }, { "src/50_v8/09_update.lua", 15446, 15706 }, { "src/50_v8/10_profiles.lua", 15707, 16146 }, { "src/50_v8/11_notify.lua", 16147, 16484 }, { "src/50_v8/12_colors.lua", 16485, 16648 }, { "src/50_v8/13_macros.lua", 16649, 16911 }, { "src/50_v8/14_diag.lua", 16912, 17224 }, { "src/50_v8/15_news.lua", 17225, 17437 }, { "src/50_v8/19_settings_nav.lua", 17438, 17620 }, { "src/90_runtime/00_status_nav.lua", 17621, 17655 }, { "src/90_runtime/01_commands.lua", 17656, 18403 }, { "src/90_runtime/02_window_ctl.lua", 18404, 18621 }, { "src/90_runtime/03_input.lua", 18622, 18772 }, { "src/90_runtime/04_scheduler.lua", 18773, 18880 }, { "src/90_runtime/05_events.lua", 18881, 18990 }, { "src/90_runtime/06_unload.lua", 18991, 19088 }, { "src/90_runtime/07_boot.lua", 19089, 19176 } }
+V8.SrcMap = { { "src/00_core/00_header.lua", 6, 113 }, { "src/00_core/01_config.lua", 114, 229 }, { "src/00_core/02_theme.lua", 230, 357 }, { "src/00_core/03_bootstrap.lua", 358, 435 }, { "src/00_core/04_state.lua", 436, 743 }, { "src/00_core/05_helpers.lua", 744, 785 }, { "src/10_ui/00_window.lua", 786, 834 }, { "src/10_ui/01_toasts.lua", 835, 978 }, { "src/10_ui/02_console.lua", 979, 1199 }, { "src/10_ui/03_topbar_sidebar.lua", 1200, 1345 }, { "src/10_ui/04_factory.lua", 1346, 1681 }, { "src/10_ui/05_toggles_keybinds.lua", 1682, 2002 }, { "src/20_features/00_fly.lua", 2003, 2431 }, { "src/20_features/01_character.lua", 2432, 2563 }, { "src/20_features/02_esp.lua", 2564, 2890 }, { "src/20_features/03_world.lua", 2891, 2962 }, { "src/20_features/04_freecam.lua", 2963, 3044 }, { "src/20_features/05_drone.lua", 3045, 3161 }, { "src/20_features/06_actions.lua", 3162, 3564 }, { "src/20_features/07_spectate.lua", 3565, 3614 }, { "src/20_features/08_spectate_hud.lua", 3615, 3685 }, { "src/20_features/09_body.lua", 3686, 3832 }, { "src/20_features/10_wallwalk.lua", 3833, 4113 }, { "src/20_features/11_clicktp.lua", 4114, 4168 }, { "src/30_kit/00_widgets.lua", 4169, 4681 }, { "src/30_kit/01_icons.lua", 4682, 4800 }, { "src/30_kit/02_topbar_chips.lua", 4801, 4881 }, { "src/30_kit/03_drone_hud.lua", 4882, 5270 }, { "src/30_kit/04_net.lua", 5271, 5501 }, { "src/30_kit/05_playtime.lua", 5502, 6000 }, { "src/30_kit/06_animpack.lua", 6001, 6526 }, { "src/30_kit/07_sha256.lua", 6527, 6621 }, { "src/30_kit/08_profile_tx.lua", 6622, 6784 }, { "src/30_kit/09_hud.lua", 6785, 6948 }, { "src/30_kit/10_brand.lua", 6949, 7483 }, { "src/30_kit/11_owl.lua", 7484, 7866 }, { "src/40_tabs/00_home.lua", 7867, 8202 }, { "src/40_tabs/01_home_dashboard.lua", 8203, 8786 }, { "src/40_tabs/01_home_server.lua", 8787, 9061 }, { "src/40_tabs/02_movement.lua", 9062, 9395 }, { "src/40_tabs/02_movement_pack.lua", 9396, 9582 }, { "src/40_tabs/03_visuals.lua", 9583, 9677 }, { "src/40_tabs/04_players.lua", 9678, 9923 }, { "src/40_tabs/05_moderation.lua", 9924, 10106 }, { "src/40_tabs/06_server.lua", 10107, 10315 }, { "src/40_tabs/07_emotes.lua", 10316, 10909 }, { "src/40_tabs/08_settings.lua", 10910, 11351 }, { "src/40_tabs/09_shop.lua", 11352, 11676 }, { "src/40_tabs/10_scripts.lua", 11677, 11752 }, { "src/40_tabs/11_chat.lua", 11753, 11882 }, { "src/40_tabs/12_troll.lua", 11883, 12079 }, { "src/40_tabs/13_hychat.lua", 12080, 12461 }, { "src/50_v8/00_dock.lua", 12462, 13174 }, { "src/50_v8/01_shell.lua", 13175, 13605 }, { "src/50_v8/02_situations.lua", 13606, 13946 }, { "src/50_v8/03_persist.lua", 13947, 14556 }, { "src/50_v8/04_search.lua", 14557, 15016 }, { "src/50_v8/05_island.lua", 15017, 15316 }, { "src/50_v8/06_auto.lua", 15317, 15400 }, { "src/50_v8/07_mobile.lua", 15401, 15623 }, { "src/50_v8/08_quests.lua", 15624, 15889 }, { "src/50_v8/09_update.lua", 15890, 16150 }, { "src/50_v8/10_profiles.lua", 16151, 16590 }, { "src/50_v8/11_notify.lua", 16591, 16928 }, { "src/50_v8/12_colors.lua", 16929, 17092 }, { "src/50_v8/13_macros.lua", 17093, 17355 }, { "src/50_v8/14_diag.lua", 17356, 17668 }, { "src/50_v8/15_news.lua", 17669, 17881 }, { "src/50_v8/19_settings_nav.lua", 17882, 18064 }, { "src/90_runtime/00_status_nav.lua", 18065, 18099 }, { "src/90_runtime/01_commands.lua", 18100, 18847 }, { "src/90_runtime/02_window_ctl.lua", 18848, 19065 }, { "src/90_runtime/03_input.lua", 19066, 19216 }, { "src/90_runtime/04_scheduler.lua", 19217, 19324 }, { "src/90_runtime/05_events.lua", 19325, 19434 }, { "src/90_runtime/06_unload.lua", 19435, 19532 }, { "src/90_runtime/07_boot.lua", 19533, 19620 } }

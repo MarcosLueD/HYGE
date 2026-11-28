@@ -7,7 +7,8 @@
     "build": "node build.js",
     "check": "node build.js --check",
     "test": "node --test \"tests/*.test.js\"",
-    "chat": "node server/chat-relay/server.js"
+    "chat": "node server/chat-relay/server.js",
+    "owl": "node tools/owl.js"
   },
   "devDependencies": {
     "fengari": "0.1.5",

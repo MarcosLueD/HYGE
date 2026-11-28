@@ -196,6 +196,91 @@ test('contraste legível no tema HYGE, na faixa do Início e nas barras do HUD',
   `);
 });
 
+// bytes -> hex dentro do Lua (o fengari devolve string como texto, não bytes)
+const HEX = `local function hex(s) return (s:gsub(".", function(c) return string.format("%02x", c:byte()) end)) end\n`;
+
+test('base64 em Lua puro decodifica igual ao Node (todos os bytes, todo tamanho)', () => {
+  const samples = [Buffer.alloc(0), Buffer.from([0]), Buffer.from([255, 254]), Buffer.from([1, 2, 3])];
+  samples.push(Buffer.from(Array.from({ length: 256 }, (_, i) => i)));
+  for (let n = 1; n <= 9; n++) samples.push(Buffer.from(Array.from({ length: n }, (_, i) => (i * 97 + n * 31) % 256)));
+  for (const buf of samples) {
+    // com quebras de linha no meio, como no arquivo gerado
+    const b64 = buf.toString('base64').replace(/(.{7})/g, '$1\n');
+    const got = run(HEX + `return hex(V8.Brand.FromBase64("${b64.replace(/\n/g, '\\n')}"))`);
+    assert.equal(got || '', buf.toString('hex'), `${buf.length} bytes`);
+  }
+});
+
+test('coruja embutida: é o assets/owl_128.png, byte a byte, e o arquivo gerado está em dia', () => {
+  const png = fs.readFileSync(path.join(ROOT, 'assets/owl_128.png'));
+  // PNG 128x128 com canal alfa (tipo de cor 6 = RGBA): fundo transparente
+  assert.equal(png.slice(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.equal(png.readUInt32BE(16), 128);
+  assert.equal(png.readUInt32BE(20), 128);
+  assert.equal(png[25], 6, 'PNG sem transparência');
+  const owlSrc = fs.readFileSync(path.join(ROOT, 'src/30_kit/11_owl.lua'), 'utf8');
+  const { generate } = require('../tools/owl');
+  assert.equal(owlSrc.replace(/\r\n/g, '\n'), generate(png),
+    'src/30_kit/11_owl.lua desatualizado: rode npm run owl');
+  const got = runLua([{ name: 'owl.lua', code: PRE + BRAND + '\n' + owlSrc + '\n' + HEX
+    + 'return hex(V8.Brand.FromBase64(V8.Brand.OwlPng64))' }]);
+  assert.equal(got, png.toString('hex'));
+});
+
+test('coruja: MascotId primeiro; sem getcustomasset não aparece; grava o PNG só quando muda', () => {
+  run(`
+    local B = V8.Brand
+    B.OwlPng64 = "iVBORw0KGgo="   -- 8 bytes: a assinatura do PNG
+    local files, writes = {}, 0
+    local diskOk = true
+    V8.Disk = {
+      Ok = function() return diskOk end,
+      Read = function(p) return files[p] end,
+      Write = function(p, t) writes = writes + 1 files[p] = t return true end,
+    }
+    -- 1. sem getcustomasset (Studio / LocalScript / executor sem a função)
+    getcustomasset = nil
+    local img, why = B.OwlImage()
+    assert(img == nil and why:find("getcustomasset"), tostring(why))
+    assert(writes == 0, "gravou sem precisar")
+
+    -- 2. com getcustomasset: grava HYGE/owl.png e devolve o endereço
+    local asked = {}
+    getcustomasset = function(p) table.insert(asked, p) return "rbxasset://hyge/" .. p end
+    img, why = B.OwlImage()
+    assert(img == "rbxasset://hyge/HYGE/owl.png" and why == "HYGE/owl.png", tostring(img))
+    assert(writes == 1 and files["HYGE/owl.png"] == "\\137PNG\\r\\n\\26\\n", "PNG gravado errado")
+    -- de novo: o arquivo já está igual, não regrava
+    B.OwlImage()
+    assert(writes == 1, "regravou o mesmo arquivo")
+    -- arquivo diferente no disco (coruja trocada numa versão nova): regrava
+    files["HYGE/owl.png"] = "velho"
+    B.OwlImage()
+    assert(writes == 2 and files["HYGE/owl.png"] == "\\137PNG\\r\\n\\26\\n")
+
+    -- 3. getcustomasset que quebra ou devolve lixo: sem coruja, com o motivo
+    getcustomasset = function() error("bloqueado") end
+    img, why = B.OwlImage()
+    assert(img == nil and why:find("falhou"), tostring(why))
+    getcustomasset = function() return "" end
+    assert(B.OwlImage() == nil)
+
+    -- 4. sem writefile
+    getcustomasset = function(p) return "rbxasset://x" end
+    diskOk = false
+    img, why = B.OwlImage()
+    assert(img == nil and why:find("writefile"), tostring(why))
+
+    -- 5. CONFIG.MascotId ganha de tudo (e não mexe no disco)
+    diskOk, writes = true, 0
+    CONFIG.MascotId = "rbxassetid://123"
+    img, why = B.OwlImage()
+    assert(img == "rbxassetid://123" and why == "CONFIG.MascotId" and writes == 0)
+    CONFIG.MascotId = ""
+    assert(B.OwlImage() == "rbxasset://x", "MascotId vazio = coruja embutida")
+  `);
+});
+
 test('o azul da faixa no código é o mesmo conferido no contraste', () => {
   const src = fs.readFileSync(path.join(ROOT, 'src/30_kit/10_brand.lua'), 'utf8');
   assert.match(src, /B\.ROYAL = Color3\.fromRGB\(44, 40, 196\)/);
