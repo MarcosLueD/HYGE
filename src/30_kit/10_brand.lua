@@ -8,6 +8,7 @@
 --   Glow(frame, radius)  borda neon por fora de uma moldura (janela, cartões)
 --   Wash(frame, radius)  véu da cor secundária no alto de uma moldura
 --   Hero(parent, order)  faixa do Início: o logo refeito em UI
+--   OwlBadge(parent, size, order)  a coruja como selo de verificado do nome
 -- As cores seguem o tema (Accent = contorno/palavra, Accent2 = véu): no tema
 -- HYGE ficam iguais às do logo; nos outros, na cor de cada um.
 -- O Roblox não desenha triângulo nem sombra de UI: o contorno são 3 Frames
@@ -144,6 +145,20 @@ do
         local ok, id = pcall(getcustomasset, B.OWL_FILE)
         if ok and type(id) == "string" and id ~= "" then return id, B.OWL_FILE end
         return nil, "getcustomasset falhou: " .. tostring(id)
+    end
+
+    -- A coruja resolvida UMA vez por sessão: a faixa do Início e os selos de
+    -- verificado usam a mesma (decodificar o base64 e conferir o arquivo
+    -- custa). Erro lá dentro vira motivo, não quebra quem desenha.
+    -- Devolve o endereço (ou nil) e de onde veio / por que não veio.
+    B.OwlOnce = function()
+        if not B.OwlDone then
+            local ok, img, from = pcall(B.OwlImage)
+            B.OwlDone = true
+            B.OwlId = ok and img or nil
+            B.OwlFrom = ok and from or ("erro: " .. tostring(img))
+        end
+        return B.OwlId, B.OwlFrom
     end
 end
 -- [brand:end]
@@ -483,10 +498,9 @@ do
         sg.Transparency = 0.75
 
         -- a coruja: sentada no canto de baixo à esquerda do triângulo, como
-        -- no logo (B.OwlImage diz de onde ela vem)
-        local okO, img, from = pcall(B.OwlImage)
-        B.OwlFrom = okO and from or ("erro: " .. tostring(img))
-        if okO and img then
+        -- no logo (B.OwlOnce diz de onde ela vem)
+        local img = B.OwlOnce()
+        if img then
             local owl = Instance.new("ImageLabel")
             owl.Name = "Owl"
             owl.AnchorPoint = Vector2.new(0.5, 1)
@@ -499,11 +513,34 @@ do
             owl.Parent = logo
             B.Owl = owl
         else
-            Log("Coruja do logo fora da faixa do Início: " .. tostring(B.OwlFrom))
+            Log("Coruja do logo fora do painel (faixa do Início e selo do nome; "
+                .. "volta o selo azul): " .. tostring(B.OwlFrom))
         end
 
         B.HeroFrame = hero
         return hero
+    end
+
+    ----------------------------------------------------------------------------
+    -- SELO DE VERIFICADO: a coruja do logo ao lado do nome de quem está com o
+    -- painel (card do jogador no Início e cabeçalho do modo sidebar), no lugar
+    -- do check azul. size = o tamanho do selo azul; a coruja sai 35% maior
+    -- para os olhos aparecerem (a imagem tem folga transparente em volta).
+    -- Sem coruja: nil, e V8.Shell.Badge desenha o selo azul de antes.
+    ----------------------------------------------------------------------------
+    B.OwlBadge = function(parent, size, order)
+        local img = B.OwlOnce()
+        if not img then return nil end
+        local s = math.floor(size * 1.35 + 0.5)
+        local owl = Instance.new("ImageLabel")
+        owl.Name = "Verified"
+        owl.Size = UDim2.new(0, s, 0, s)
+        owl.BackgroundTransparency = 1
+        owl.Image = img
+        owl.ScaleType = Enum.ScaleType.Fit
+        owl.LayoutOrder = order or 2
+        owl.Parent = parent
+        return owl
     end
 
     ----------------------------------------------------------------------------

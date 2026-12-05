@@ -114,10 +114,11 @@ das cores; o desenho só dá para ver no jogo. Compare com a imagem do logo.
 | 5 | Faixa do Início | Início › Painel | Fundo no azul do logo; "Olá, <nome>" à esquerda; à direita o triângulo com miolo escuro, "HYGE" por cima passando das bordas, a bolinha escura e o brilho branco; o triângulo brilha devagar | [ ] |
 | 6 | Coruja | Rode pelo executor (sem mexer em nada) | A coruja aparece sentada no canto de baixo à esquerda do triângulo da faixa, com fundo transparente; existe `HYGE/owl.png` na pasta do executor. Se não aparecer, o console diz o motivo | [ ] |
 | 6b | Coruja por ID | Suba `assets/owl.png` como Decal, cole em `CONFIG.MascotId`, rode no Studio (LocalScript) | A coruja aparece do mesmo jeito | [ ] |
+| 6c | Coruja verificada | Início › Painel, card do jogador (embaixo da foto); depois Configurações › Navegação › dock desligado | Ao lado do seu nome, a coruja no lugar do check azul, centralizada com o texto e com os olhos visíveis; na janela larga, a coruja ao lado de "Welcome home, <nome>". Sem coruja (Studio sem `MascotId`): o check azul de antes | [ ] |
 | 7 | Detalhes | Personagem e Configurações | Switch ligado com brilho rosa; bolinha do slider com brilho e o preenchimento acendendo para a direita; botões com contorno rosa fino que acende no hover (texto escuro no hover); tracinho rosa antes de cada título de seção; sub-aba ativa com brilho | [ ] |
 | 8 | Outros temas | Configurações › Aparência: troque por todos | Borda, brilho, marca, "HYGE", tracinhos e switches trocam de cor juntos; a faixa do Início usa a cor de botão do tema (o azul do logo só no HYGE) | [ ] |
 | 9 | Animações desligadas | Configurações › Aparência › Animações desligado | O brilho para de respirar (fica parado) | [ ] |
-| 10 | Novidades | Comando `novidades` | Cartão com borda neon e a marca ao lado do título; 5 itens da v9.4 | [ ] |
+| 10 | Novidades | Comando `novidades` | Cartão com borda neon e a marca ao lado do título; 6 itens da v9.4 | [ ] |
 | 11 | Sidebar | Configurações › Navegação › dock desligado | A janela larga mantém a borda neon e o véu nos cantos certos; minimizar não deixa o véu nem o brilho sobrando para fora | [ ] |
 
 ---

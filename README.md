@@ -135,7 +135,7 @@ Roda `tests/*.test.js` com o test runner do Node (sem dependência extra além d
 | `profiles.test.js` | perfil inválido não muda nada; erro no meio volta ao estado anterior; Freecam/Drone nunca ligam |
 | `server.test.js` | servidor com o Roblox imitado: cargos e permissão por ação (moderador / admin / dono, proteção de cargo), `HYGE_Status`, alvo inexistente / que saiu / sem personagem / você mesmo, argumento inválido ou a mais, limite por ação e geral, registro (sem inundação, sem dados desnecessários), erro interno que não vaza, filtro, entrega do painel |
 | `hud.test.js` | barras do HUD (v9.3): qualidade da conexão pelo ping, cor do FPS, dock recolhido sempre inteiro fora da tela, alça à vista e fora do alcance da janela, estado salvo na config |
-| `brand.test.js` | visual do logo (v9.4): triângulo equilátero com os traços ligando os vértices e cabendo na caixa, miolo sem fresta escondido pelo contorno, versões comparadas por número, troca única Grafite → HYGE (só na config do disco), todos os temas com as mesmas chaves, contraste do tema HYGE, da faixa do Início e das barras do HUD; coruja: base64 em Lua igual ao Node, embutida = `assets/owl_128.png` byte a byte, ordem MascotId → embutida → nenhuma, grava o PNG só quando muda |
+| `brand.test.js` | visual do logo (v9.4): triângulo equilátero com os traços ligando os vértices e cabendo na caixa, miolo sem fresta escondido pelo contorno, versões comparadas por número, troca única Grafite → HYGE (só na config do disco), todos os temas com as mesmas chaves, contraste do tema HYGE, da faixa do Início e das barras do HUD; coruja: base64 em Lua igual ao Node, embutida = `assets/owl_128.png` byte a byte, ordem MascotId → embutida → nenhuma, grava o PNG só quando muda, resolvida uma vez só (faixa + selos), selo de verificado com a coruja antes do azul |
 | `bridge.test.js` | o cliente (v9.2): sem servidor / sem cargo / sem permissão nada é enviado nem simulado e o motivo aparece; os pedidos saem no formato que o servidor aceita; liga/desliga só com a confirmação; servidor v9.1; `HYGE_Status` estranho ou que trava |
 | `diag.test.js` | contabilidade de conexões e tarefas; nenhuma conexão persistente fora do `Conn` (`tools/leaks.js`) |
 
@@ -230,6 +230,8 @@ desligado volta para a janela larga com sidebar (e a bolinha H para abrir).
   no alto; no cabeçalho, a marca do triângulo e o "HYGE" em degradê.
 - **Faixa do Início**: "Olá, <nome>" e o logo refeito em UI (triângulo neon
   com miolo escuro, "HYGE" por cima, a bolinha, o brilho e a coruja).
+- **Coruja verificada**: a coruja é o selo de verificado ao lado do seu nome
+  (no lugar do check azul, que volta se a coruja não puder aparecer).
 - **Detalhes que acendem**: switches ligados e sliders com brilho, botões e
   campos com contorno neon, tracinho antes dos títulos de seção, cartões com
   vidro, sub-aba ativa com brilho.

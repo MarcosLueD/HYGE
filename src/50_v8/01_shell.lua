@@ -63,9 +63,15 @@ do
         end)
     end
 
-    -------------------------------------------------- selo azul de verificado
+    -------------------------------------------------- selo de verificado
+    -- v9.4: a coruja do logo (V8.Brand.OwlBadge). Sem ela (Studio, executor
+    -- sem getcustomasset e sem CONFIG.MascotId), o selo azul de antes:
     -- circulo azul + serrilha (quadrado girado) + check branco
     H.Badge = function(parent, size, order)
+        if V8.Brand and V8.Brand.OwlBadge then
+            local ok, owl = pcall(V8.Brand.OwlBadge, parent, size, order)
+            if ok and owl then return owl end
+        end
         local b = Instance.new("Frame")
         b.Name = "Verified"
         b.Size = UDim2.new(0, size, 0, size)
@@ -399,7 +405,7 @@ do
 
     ----------------------------------------------------------------------------
     -- 5. ajustes no dashboard da Home: o card "Welcome home" sai e o nome sob
-    --    o avatar ganha o selo azul
+    --    o avatar ganha o selo de verificado (a coruja; sem ela, o azul)
     ----------------------------------------------------------------------------
     if V8.Dash then
         if V8.Dash.Head then V8.Dash.Head.Visible = false end

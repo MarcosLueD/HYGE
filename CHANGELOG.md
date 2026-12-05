@@ -42,6 +42,11 @@ estrutura, mesmos botões, mesmas posições e a mesma navegação.
   executor sem `getcustomasset`, suba `assets/owl.png` (512 px) como Decal.
 - Sem coruja, o console diz o motivo. Trocar: `assets/owl_128.png` +
   `npm run owl` + `npm run build`.
+- **Selo de verificado**: a coruja substitui o check azul ao lado do nome de
+  quem está com o painel (card do jogador no Início e cabeçalho do modo
+  sidebar), `V8.Brand.OwlBadge`. Sem a coruja, o check azul volta.
+- A coruja é resolvida uma vez por sessão (`V8.Brand.OwlOnce`): a faixa e os
+  selos usam a mesma, sem decodificar nem conferir o arquivo de novo.
 
 ### Detalhes
 - Switch ligado e bolinha do slider com brilho; o preenchimento do slider
@@ -65,7 +70,8 @@ estrutura, mesmos botões, mesmas posições e a mesma navegação.
   chaves em todos os temas e contraste (texto 7:1, secundário e destaque
   4.5:1) no tema HYGE, na faixa do Início e nas barras do HUD; coruja
   (base64 em Lua = Node, embutida = `assets/owl_128.png` byte a byte e em
-  dia com o gerador, ordem MascotId → embutida → nenhuma, sem regravar à toa).
+  dia com o gerador, ordem MascotId → embutida → nenhuma, sem regravar à toa,
+  resolvida uma vez só, selo com a coruja antes do azul).
 - `docs/TESTES.md`: seção 4, o que conferir no jogo.
 
 ## v9.3

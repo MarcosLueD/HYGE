@@ -1,7 +1,7 @@
 -- =============================================================================
 -- HYGE v9.4 — ARQUIVO GERADO, NÃO EDITE AQUI.
 -- Fonte: src/   ·   gerar de novo: npm run build  (ou: node build.js)
--- build: 4a1a029c7f45
+-- build: 8ba1c3cdcdf2
 -- =============================================================================
 --[[
 ================================================================================
@@ -6946,7 +6946,7 @@ do
     end
 end
 end)
-V8.Mod("src/30_kit/10_brand.lua", 6949, 7482, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/10_brand.lua", 6949, 7519, function() --------------------------------------------------------------------------------
 -- v9.4 — IDENTIDADE VISUAL (o logo dentro do painel)
 -- O logo: fundo azul, triângulo azul-marinho com contorno rosa neon, "HYGE"
 -- em rosa com brilho e a coruja. Peças reutilizáveis, todas em V8.Brand:
@@ -6956,6 +6956,7 @@ V8.Mod("src/30_kit/10_brand.lua", 6949, 7482, function() -----------------------
 --   Glow(frame, radius)  borda neon por fora de uma moldura (janela, cartões)
 --   Wash(frame, radius)  véu da cor secundária no alto de uma moldura
 --   Hero(parent, order)  faixa do Início: o logo refeito em UI
+--   OwlBadge(parent, size, order)  a coruja como selo de verificado do nome
 -- As cores seguem o tema (Accent = contorno/palavra, Accent2 = véu): no tema
 -- HYGE ficam iguais às do logo; nos outros, na cor de cada um.
 -- O Roblox não desenha triângulo nem sombra de UI: o contorno são 3 Frames
@@ -7092,6 +7093,20 @@ do
         local ok, id = pcall(getcustomasset, B.OWL_FILE)
         if ok and type(id) == "string" and id ~= "" then return id, B.OWL_FILE end
         return nil, "getcustomasset falhou: " .. tostring(id)
+    end
+
+    -- A coruja resolvida UMA vez por sessão: a faixa do Início e os selos de
+    -- verificado usam a mesma (decodificar o base64 e conferir o arquivo
+    -- custa). Erro lá dentro vira motivo, não quebra quem desenha.
+    -- Devolve o endereço (ou nil) e de onde veio / por que não veio.
+    B.OwlOnce = function()
+        if not B.OwlDone then
+            local ok, img, from = pcall(B.OwlImage)
+            B.OwlDone = true
+            B.OwlId = ok and img or nil
+            B.OwlFrom = ok and from or ("erro: " .. tostring(img))
+        end
+        return B.OwlId, B.OwlFrom
     end
 end
 -- [brand:end]
@@ -7431,10 +7446,9 @@ do
         sg.Transparency = 0.75
 
         -- a coruja: sentada no canto de baixo à esquerda do triângulo, como
-        -- no logo (B.OwlImage diz de onde ela vem)
-        local okO, img, from = pcall(B.OwlImage)
-        B.OwlFrom = okO and from or ("erro: " .. tostring(img))
-        if okO and img then
+        -- no logo (B.OwlOnce diz de onde ela vem)
+        local img = B.OwlOnce()
+        if img then
             local owl = Instance.new("ImageLabel")
             owl.Name = "Owl"
             owl.AnchorPoint = Vector2.new(0.5, 1)
@@ -7447,11 +7461,34 @@ do
             owl.Parent = logo
             B.Owl = owl
         else
-            Log("Coruja do logo fora da faixa do Início: " .. tostring(B.OwlFrom))
+            Log("Coruja do logo fora do painel (faixa do Início e selo do nome; "
+                .. "volta o selo azul): " .. tostring(B.OwlFrom))
         end
 
         B.HeroFrame = hero
         return hero
+    end
+
+    ----------------------------------------------------------------------------
+    -- SELO DE VERIFICADO: a coruja do logo ao lado do nome de quem está com o
+    -- painel (card do jogador no Início e cabeçalho do modo sidebar), no lugar
+    -- do check azul. size = o tamanho do selo azul; a coruja sai 35% maior
+    -- para os olhos aparecerem (a imagem tem folga transparente em volta).
+    -- Sem coruja: nil, e V8.Shell.Badge desenha o selo azul de antes.
+    ----------------------------------------------------------------------------
+    B.OwlBadge = function(parent, size, order)
+        local img = B.OwlOnce()
+        if not img then return nil end
+        local s = math.floor(size * 1.35 + 0.5)
+        local owl = Instance.new("ImageLabel")
+        owl.Name = "Verified"
+        owl.Size = UDim2.new(0, s, 0, s)
+        owl.BackgroundTransparency = 1
+        owl.Image = img
+        owl.ScaleType = Enum.ScaleType.Fit
+        owl.LayoutOrder = order or 2
+        owl.Parent = parent
+        return owl
     end
 
     ----------------------------------------------------------------------------
@@ -7481,7 +7518,7 @@ do
     end)
 end
 end)
-V8.Mod("src/30_kit/11_owl.lua", 7484, 7865, function() --------------------------------------------------------------------------------
+V8.Mod("src/30_kit/11_owl.lua", 7521, 7902, function() --------------------------------------------------------------------------------
 -- v9.4 — A CORUJA DO LOGO (assets/owl_128.png em base64)
 -- ARQUIVO GERADO por tools/owl.js: para trocar a coruja, troque
 -- assets/owl_128.png e rode npm run owl (depois npm run build).
@@ -7864,7 +7901,7 @@ FnWndvXJ+EcOu9l5JeFpkYgzlMFJ8NOXBSyB09PMoR8SnCUERKr895zmDPmh6//Xgzs3sSVNeLWs/NRT
 OF9OvfTJ+FeMIvbU6RbfRXT8F5hf/9vPo/xP1f0n45PxyfhkfDKMoWn/D+WiTVTuHgomAAAAAElFTkSuQmCC]]
 end
 end)
-V8.Mod("src/40_tabs/00_home.lua", 7867, 8201, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/00_home.lua", 7904, 8238, function() --------------------------------------------------------------------------------
 -- ABA HOME (dashboard)
 --------------------------------------------------------------------------------
 do
@@ -8200,7 +8237,7 @@ do
     end)
 end
 end)
-V8.Mod("src/40_tabs/01_home_dashboard.lua", 8203, 8785, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/01_home_dashboard.lua", 8240, 8822, function() --------------------------------------------------------------------------------
 -- v8.0 — DASHBOARD DA HOME (header + relogio, tira de status, card do jogador
 -- com chat rapido e Friend Activity). Tudo pendurado em V8.Dash: zero locais
 -- novos no chunk principal. Entra DEPOIS de 40_tabs/00_home.lua no build.
@@ -8784,7 +8821,7 @@ do
     pcall(D.Tick)
 end
 end)
-V8.Mod("src/40_tabs/01_home_server.lua", 8787, 9060, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/01_home_server.lua", 8824, 9097, function() --------------------------------------------------------------------------------
 -- v8.1 — INÍCIO: MAPA ATUAL + PERFIL
 -- Mapa: nome do jogo, Place ID, Job ID e jogadores, com os botões rápidos
 -- REJOIN (volta para este servidor), TROCAR SERVIDOR (outro servidor público
@@ -9059,7 +9096,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/02_movement.lua", 9062, 9394, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/02_movement.lua", 9099, 9431, function() --------------------------------------------------------------------------------
 -- ABA MOVEMENT
 --------------------------------------------------------------------------------
 do
@@ -9393,7 +9430,7 @@ do
     RenderWaypoints()
 end
 end)
-V8.Mod("src/40_tabs/02_movement_pack.lua", 9396, 9581, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/02_movement_pack.lua", 9433, 9618, function() --------------------------------------------------------------------------------
 -- v8.2 — CARTÃO "PACOTE DE ANIMAÇÃO" (Personagem › Movimento)
 -- Cole o ID ou o link de um pacote do catálogo; o painel lê as animações dele
 -- (V8.Pack, 30_kit/06_animpack.lua) e guarda na lista. Em cada pacote:
@@ -9580,7 +9617,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/03_visuals.lua", 9583, 9676, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/03_visuals.lua", 9620, 9713, function() --------------------------------------------------------------------------------
 -- ABA VISUALS
 --------------------------------------------------------------------------------
 do
@@ -9675,7 +9712,7 @@ do
         .. "a TeamColor tem prioridade.", 10)
 end
 end)
-V8.Mod("src/40_tabs/04_players.lua", 9678, 9922, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/04_players.lua", 9715, 9959, function() --------------------------------------------------------------------------------
 -- ABA PLAYERS
 --------------------------------------------------------------------------------
 do
@@ -9921,7 +9958,7 @@ do
     RebuildPlayerRows()
 end
 end)
-V8.Mod("src/40_tabs/05_moderation.lua", 9924, 10105, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/05_moderation.lua", 9961, 10142, function() --------------------------------------------------------------------------------
 -- ABA MODERATION
 --------------------------------------------------------------------------------
 do
@@ -10104,7 +10141,7 @@ do
     UpdateSelectedInfo()
 end
 end)
-V8.Mod("src/40_tabs/06_server.lua", 10107, 10314, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/06_server.lua", 10144, 10351, function() --------------------------------------------------------------------------------
 -- ABA SERVER
 --------------------------------------------------------------------------------
 do
@@ -10313,7 +10350,7 @@ do
     UpdateServerInfo()
 end
 end)
-V8.Mod("src/40_tabs/07_emotes.lua", 10316, 10908, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/07_emotes.lua", 10353, 10945, function() --------------------------------------------------------------------------------
 -- ABA EMOTES (catálogo pesquisável + tocar por ID + favoritos)
 --
 -- Limitação do Roblox, não do painel: o Animator só carrega animação cujo
@@ -10907,7 +10944,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/08_settings.lua", 10910, 11350, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/08_settings.lua", 10947, 11387, function() --------------------------------------------------------------------------------
 -- ABA SETTINGS
 --------------------------------------------------------------------------------
 do
@@ -11349,7 +11386,7 @@ do
     end)
 end
 end)
-V8.Mod("src/40_tabs/09_shop.lua", 11352, 11675, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/09_shop.lua", 11389, 11712, function() --------------------------------------------------------------------------------
 -- v8.1 — PLAYTIME SHOP (ícone de sacola do dock)
 -- Loja do próprio painel paga com tempo de jogo: 1 ponto por minuto com o HYGE
 -- aberto (V8.Play, 30_kit/05_playtime.lua). Categorias: All, Ranks, Icons,
@@ -11674,7 +11711,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/10_scripts.lua", 11677, 11751, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/10_scripts.lua", 11714, 11788, function() --------------------------------------------------------------------------------
 -- v8.0 — ABA SCRIPTS (ícone de terminal do dock)
 -- O console de log sai do rodapé da janela e passa a morar aqui, ocupando a
 -- aba inteira, com uma linha de comando embaixo (Enter executa, ↑/↓ histórico).
@@ -11750,7 +11787,7 @@ do
     if V8.CompactRow then V8.CompactRow.Visible = false end
 end
 end)
-V8.Mod("src/40_tabs/11_chat.lua", 11753, 11881, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/11_chat.lua", 11790, 11918, function() --------------------------------------------------------------------------------
 -- v8.0 — ABA CHAT (balão do dock)
 -- Feed do chat DESTE servidor + enviar no chat do jogo + privado pelo Remote.
 -- Mostra só o que o seu cliente já recebe do Roblox: nenhuma mensagem é
@@ -11880,7 +11917,7 @@ do
     status.Text = "Nenhuma mensagem ainda   ·   " .. mode
 end
 end)
-V8.Mod("src/40_tabs/12_troll.lua", 11883, 12078, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/12_troll.lua", 11920, 12115, function() --------------------------------------------------------------------------------
 -- v8.1 — SEÇÃO TROLL (ícone de máscara do dock)
 -- * Walk on Walls (20_features/10_wallwalk.lua): roda no SEU personagem, então
 --   funciona em qualquer jogo — e os outros veem você andando na parede.
@@ -12077,7 +12114,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/40_tabs/13_hychat.lua", 12080, 12460, function() --------------------------------------------------------------------------------
+V8.Mod("src/40_tabs/13_hychat.lua", 12117, 12497, function() --------------------------------------------------------------------------------
 -- v8.1 — CHAT HYGE (Chat › HYGE)
 -- Conversa entre quem usa o HYGE: sala "Este servidor" (mesmo JobId) e sala
 -- "Global" (todos os servidores). Dois clientes Roblox não falam direto um
@@ -12459,7 +12496,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/00_dock.lua", 12462, 13173, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/00_dock.lua", 12499, 13210, function() --------------------------------------------------------------------------------
 -- v8.0 — DOCK (navegação principal)
 -- Barra solta no rodapé da TELA, visível mesmo com o painel fechado (é ela que
 -- abre o painel; a bolinha "H" só aparece no modo sidebar). v8.1: 8 seções:
@@ -13172,7 +13209,7 @@ do
     K.Apply(SET.Dock)
 end
 end)
-V8.Mod("src/50_v8/01_shell.lua", 13175, 13604, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/01_shell.lua", 13212, 13647, function() --------------------------------------------------------------------------------
 -- v8.0 — SHELL (layout novo)
 -- NAO recria a janela: reconfigura as instancias que o engine ja criou.
 -- Dois modos, escolhidos por SET.Dock (Ajustes › Navegação):
@@ -13237,9 +13274,15 @@ do
         end)
     end
 
-    -------------------------------------------------- selo azul de verificado
+    -------------------------------------------------- selo de verificado
+    -- v9.4: a coruja do logo (V8.Brand.OwlBadge). Sem ela (Studio, executor
+    -- sem getcustomasset e sem CONFIG.MascotId), o selo azul de antes:
     -- circulo azul + serrilha (quadrado girado) + check branco
     H.Badge = function(parent, size, order)
+        if V8.Brand and V8.Brand.OwlBadge then
+            local ok, owl = pcall(V8.Brand.OwlBadge, parent, size, order)
+            if ok and owl then return owl end
+        end
         local b = Instance.new("Frame")
         b.Name = "Verified"
         b.Size = UDim2.new(0, size, 0, size)
@@ -13573,7 +13616,7 @@ do
 
     ----------------------------------------------------------------------------
     -- 5. ajustes no dashboard da Home: o card "Welcome home" sai e o nome sob
-    --    o avatar ganha o selo azul
+    --    o avatar ganha o selo de verificado (a coruja; sem ela, o azul)
     ----------------------------------------------------------------------------
     if V8.Dash then
         if V8.Dash.Head then V8.Dash.Head.Visible = false end
@@ -13603,7 +13646,7 @@ do
     end
 end
 end)
-V8.Mod("src/50_v8/02_situations.lua", 13606, 13945, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/02_situations.lua", 13649, 13988, function() --------------------------------------------------------------------------------
 -- V8.0 / FASE 1 — SISTEMA DE SITUAÇÕES
 -- Um clique troca o modo de operação inteiro: liga o que pertence à situação
 -- e DESLIGA o que não pertence. Cards no Dashboard + keybind por situação.
@@ -13944,7 +13987,7 @@ do
     S.Render()
 end
 end)
-V8.Mod("src/50_v8/03_persist.lua", 13947, 14555, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/03_persist.lua", 13990, 14598, function() --------------------------------------------------------------------------------
 -- V8.0 / FASE 1 — PERSISTÊNCIA (HYGE/config.json)
 -- Salva/carrega keybinds, aparência, comportamento, velocidades, opções de ESP,
 -- waypoints, favoritos de emote, notas e a última situação.
@@ -14554,7 +14597,7 @@ do
     end
 end
 end)
-V8.Mod("src/50_v8/04_search.lua", 14557, 15015, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/04_search.lua", 14600, 15058, function() --------------------------------------------------------------------------------
 -- V8.0 / FASE 1 — BUSCA GLOBAL (Ctrl+K)
 -- Overlay único que pesquisa situações, funções, jogadores, waypoints e
 -- comandos. Enter executa o item selecionado; ↑/↓ navegam; Esc fecha.
@@ -15014,7 +15057,7 @@ do
     end
 end
 end)
-V8.Mod("src/50_v8/05_island.lua", 15017, 15315, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/05_island.lua", 15060, 15358, function() --------------------------------------------------------------------------------
 -- v8.0 — ILHA NO TOPO DA TELA
 -- Pílula fixa no alto, centralizada: logo, hora, FPS e ping — à vista mesmo
 -- com o painel fechado. Clicar abre/fecha o painel.
@@ -15314,7 +15357,7 @@ do
     pcall(I.Update, State.Fps, nil)
 end
 end)
-V8.Mod("src/50_v8/06_auto.lua", 15317, 15399, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/06_auto.lua", 15360, 15442, function() --------------------------------------------------------------------------------
 -- v8.1 — RECURSOS AUTOMÁTICOS (Configurações › Ajustes › Automático)
 -- * escolha quais funções ligam sozinhas toda vez que o painel carrega
 --   (SET.Auto, vai na config em disco). O BootStep "Automático" roda depois do
@@ -15398,7 +15441,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/07_mobile.lua", 15401, 15622, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/07_mobile.lua", 15444, 15665, function() --------------------------------------------------------------------------------
 -- v8.2 — CELULAR (botões na tela + janela que cabe)
 -- * Botões na tela (SET.TouchHud; padrão: ligado em aparelho com toque):
 --   FLY liga/desliga o voo; com ele ligado aparecem SUBIR, DESCER e 2x.
@@ -15621,7 +15664,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/08_quests.lua", 15624, 15888, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/08_quests.lua", 15667, 15931, function() --------------------------------------------------------------------------------
 -- v8.2 — MISSÕES E BÔNUS DIÁRIO (Playtime Shop › Missões de hoje)
 -- Mais um jeito de ganhar pontos além do 1/minuto:
 --   * bônus diário: na primeira vez que o painel abre no dia. Dias seguidos
@@ -15887,7 +15930,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/09_update.lua", 15890, 16149, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/09_update.lua", 15933, 16192, function() --------------------------------------------------------------------------------
 -- v8.2 — ATUALIZAÇÃO (Configurações › Ajustes › Atualização)
 -- Confere se existe um main.lua mais novo no endereço de atualização:
 --   * aberto pelo loader.lua: o loader conta qual build ele rodou
@@ -16148,7 +16191,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/10_profiles.lua", 16151, 16589, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/10_profiles.lua", 16194, 16632, function() --------------------------------------------------------------------------------
 -- v9.0 — PERFIS (Configurações › Dados › Perfis)
 -- Um perfil é o painel inteiro guardado com um nome: tema, tamanho, teclas,
 -- macros, velocidades, opções de ESP, favoritos, ajustes e as funções que
@@ -16588,7 +16631,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/11_notify.lua", 16591, 16927, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/11_notify.lua", 16634, 16970, function() --------------------------------------------------------------------------------
 -- v9.0 — CENTRAL DE NOTIFICAÇÕES
 -- Todo Toast passa a ficar guardado (os últimos 60). O sino na ilha do topo
 -- mostra quantos chegaram desde a última olhada; clicar abre a lista.
@@ -16926,7 +16969,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/12_colors.lua", 16929, 17091, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/12_colors.lua", 16972, 17134, function() --------------------------------------------------------------------------------
 -- v9.0 — COR PERSONALIZADA (Configurações › Visual)
 -- Tema "Personalizado": a base escura do Grafite levemente tingida + a cor de
 -- destaque que você escolher (matiz 0–360° e intensidade). USAR ESTA COR
@@ -17090,7 +17133,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/13_macros.lua", 17093, 17354, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/13_macros.lua", 17136, 17397, function() --------------------------------------------------------------------------------
 -- v9.0 — MACROS DE TECLADO (Configurações › Teclas › Macros de teclado)
 -- Uma tecla roda qualquer comando da barra (;) — "tp joao", "sit caça",
 -- "flyspeed 200", "theme rosa"... Vários de uma vez: separe com &&
@@ -17353,7 +17396,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/14_diag.lua", 17356, 17667, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/14_diag.lua", 17399, 17710, function() --------------------------------------------------------------------------------
 -- v9.0 — DIAGNÓSTICO (Configurações › Sistema › Diagnóstico)
 -- Num lugar só: o que este executor suporta, quanto o boot demorou, qual
 -- módulo falhou (e em que linha do src/), memória, FPS/ping e os últimos
@@ -17666,7 +17709,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/15_news.lua", 17669, 17880, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/15_news.lua", 17712, 17924, function() --------------------------------------------------------------------------------
 -- v9.0 — NOVIDADES / BOAS-VINDAS
 -- Na primeira vez que uma versão nova abre, aparece um cartão com o que
 -- mudou. Quem nunca usou o HYGE (sem config salva) vê os primeiros passos.
@@ -17691,6 +17734,7 @@ do
             { "gem",      "Tema HYGE", "Azul-marinho com rosa neon, as cores do logo. É o padrão agora; quem usava o Grafite passou para ele — os outros temas continuam em Configurações › Aparência." },
             { "layers",   "Janela neon", "Borda rosa com um brilho que respira devagar e um véu azul no alto. No cabeçalho, o triângulo do logo e o \"HYGE\" em degradê." },
             { "home",     "Faixa do Início", "O logo refeito no topo do Início: triângulo neon, \"HYGE\" por cima, a bolinha, o brilho e a coruja sentada no canto." },
+            { "check",    "Coruja verificada", "A coruja do logo virou o selo de verificado ao lado do seu nome (no lugar do check azul)." },
             { "bolt",     "Detalhes que acendem", "Switches ligados e sliders brilham, botões têm contorno neon, títulos de seção ganham um tracinho e os cartões, um vidro." },
             { "signal",   "Ilha e dock", "As barras do HUD trocaram o neon azul pelo rosa do logo, em vidro índigo. Mesmos botões, mesmo lugar." },
         }
@@ -17879,7 +17923,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/19_settings_nav.lua", 17882, 18063, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/19_settings_nav.lua", 17926, 18107, function() --------------------------------------------------------------------------------
 -- v9.0 — AJUSTES ORGANIZADOS (Configurações › Ajustes)
 -- A aba tinha ~20 cartões numa rolagem só. Agora, no topo:
 --   * categorias em pílula: Tudo · Geral · Teclas · Visual · Dados · Sistema
@@ -18097,7 +18141,7 @@ AddNav("Scripts", 11)
 AddNav("HyChat", 12)      -- v8.1
 AddNav("Chat", 13)
 
-V8.Mod("src/90_runtime/01_commands.lua", 18100, 18846, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/01_commands.lua", 18144, 18890, function() --------------------------------------------------------------------------------
 -- BARRA DE COMANDOS (histórico, autocomplete, aliases)
 --------------------------------------------------------------------------------
 do
@@ -18845,7 +18889,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/02_window_ctl.lua", 18848, 19064, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/02_window_ctl.lua", 18892, 19108, function() --------------------------------------------------------------------------------
 -- ORB FLUTUANTE
 --------------------------------------------------------------------------------
 do
@@ -19063,7 +19107,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/03_input.lua", 19066, 19215, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/03_input.lua", 19110, 19259, function() --------------------------------------------------------------------------------
 -- INPUT GLOBAL (teclas)
 --------------------------------------------------------------------------------
 -- v8.0: teclas que cada modo usa para se mover. Com o modo ligado, um atalho
@@ -19214,7 +19258,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/04_scheduler.lua", 19217, 19323, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/04_scheduler.lua", 19261, 19367, function() --------------------------------------------------------------------------------
 -- SCHEDULER ÚNICO (um Heartbeat para todo o painel)
 --------------------------------------------------------------------------------
 do
@@ -19322,7 +19366,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/05_events.lua", 19325, 19433, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/05_events.lua", 19369, 19477, function() --------------------------------------------------------------------------------
 -- RESPAWN: reaplica o que estava ligado (e avisa o que não deu)
 --------------------------------------------------------------------------------
 Conn.CharAdded = LocalPlayer.CharacterAdded:Connect(function(char)
@@ -19432,7 +19476,7 @@ end)
 --------------------------------------------------------------------------------
 
 end)
-V8.Mod("src/90_runtime/06_unload.lua", 19435, 19531, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/06_unload.lua", 19479, 19575, function() --------------------------------------------------------------------------------
 -- UNLOAD (desfaz tudo)
 --------------------------------------------------------------------------------
 Unload = function()
@@ -19530,7 +19574,7 @@ pcall(function()
 end)
 
 end)
-V8.Mod("src/90_runtime/07_boot.lua", 19533, 19619, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/07_boot.lua", 19577, 19663, function() --------------------------------------------------------------------------------
 -- BOOT
 --------------------------------------------------------------------------------
 do
@@ -19618,4 +19662,4 @@ do
     end
 end
 end)
-V8.SrcMap = { { "src/00_core/00_header.lua", 6, 113 }, { "src/00_core/01_config.lua", 114, 229 }, { "src/00_core/02_theme.lua", 230, 357 }, { "src/00_core/03_bootstrap.lua", 358, 435 }, { "src/00_core/04_state.lua", 436, 743 }, { "src/00_core/05_helpers.lua", 744, 785 }, { "src/10_ui/00_window.lua", 786, 834 }, { "src/10_ui/01_toasts.lua", 835, 978 }, { "src/10_ui/02_console.lua", 979, 1199 }, { "src/10_ui/03_topbar_sidebar.lua", 1200, 1345 }, { "src/10_ui/04_factory.lua", 1346, 1681 }, { "src/10_ui/05_toggles_keybinds.lua", 1682, 2002 }, { "src/20_features/00_fly.lua", 2003, 2431 }, { "src/20_features/01_character.lua", 2432, 2563 }, { "src/20_features/02_esp.lua", 2564, 2890 }, { "src/20_features/03_world.lua", 2891, 2962 }, { "src/20_features/04_freecam.lua", 2963, 3044 }, { "src/20_features/05_drone.lua", 3045, 3161 }, { "src/20_features/06_actions.lua", 3162, 3564 }, { "src/20_features/07_spectate.lua", 3565, 3614 }, { "src/20_features/08_spectate_hud.lua", 3615, 3685 }, { "src/20_features/09_body.lua", 3686, 3832 }, { "src/20_features/10_wallwalk.lua", 3833, 4113 }, { "src/20_features/11_clicktp.lua", 4114, 4168 }, { "src/30_kit/00_widgets.lua", 4169, 4681 }, { "src/30_kit/01_icons.lua", 4682, 4800 }, { "src/30_kit/02_topbar_chips.lua", 4801, 4881 }, { "src/30_kit/03_drone_hud.lua", 4882, 5270 }, { "src/30_kit/04_net.lua", 5271, 5501 }, { "src/30_kit/05_playtime.lua", 5502, 6000 }, { "src/30_kit/06_animpack.lua", 6001, 6526 }, { "src/30_kit/07_sha256.lua", 6527, 6621 }, { "src/30_kit/08_profile_tx.lua", 6622, 6784 }, { "src/30_kit/09_hud.lua", 6785, 6948 }, { "src/30_kit/10_brand.lua", 6949, 7483 }, { "src/30_kit/11_owl.lua", 7484, 7866 }, { "src/40_tabs/00_home.lua", 7867, 8202 }, { "src/40_tabs/01_home_dashboard.lua", 8203, 8786 }, { "src/40_tabs/01_home_server.lua", 8787, 9061 }, { "src/40_tabs/02_movement.lua", 9062, 9395 }, { "src/40_tabs/02_movement_pack.lua", 9396, 9582 }, { "src/40_tabs/03_visuals.lua", 9583, 9677 }, { "src/40_tabs/04_players.lua", 9678, 9923 }, { "src/40_tabs/05_moderation.lua", 9924, 10106 }, { "src/40_tabs/06_server.lua", 10107, 10315 }, { "src/40_tabs/07_emotes.lua", 10316, 10909 }, { "src/40_tabs/08_settings.lua", 10910, 11351 }, { "src/40_tabs/09_shop.lua", 11352, 11676 }, { "src/40_tabs/10_scripts.lua", 11677, 11752 }, { "src/40_tabs/11_chat.lua", 11753, 11882 }, { "src/40_tabs/12_troll.lua", 11883, 12079 }, { "src/40_tabs/13_hychat.lua", 12080, 12461 }, { "src/50_v8/00_dock.lua", 12462, 13174 }, { "src/50_v8/01_shell.lua", 13175, 13605 }, { "src/50_v8/02_situations.lua", 13606, 13946 }, { "src/50_v8/03_persist.lua", 13947, 14556 }, { "src/50_v8/04_search.lua", 14557, 15016 }, { "src/50_v8/05_island.lua", 15017, 15316 }, { "src/50_v8/06_auto.lua", 15317, 15400 }, { "src/50_v8/07_mobile.lua", 15401, 15623 }, { "src/50_v8/08_quests.lua", 15624, 15889 }, { "src/50_v8/09_update.lua", 15890, 16150 }, { "src/50_v8/10_profiles.lua", 16151, 16590 }, { "src/50_v8/11_notify.lua", 16591, 16928 }, { "src/50_v8/12_colors.lua", 16929, 17092 }, { "src/50_v8/13_macros.lua", 17093, 17355 }, { "src/50_v8/14_diag.lua", 17356, 17668 }, { "src/50_v8/15_news.lua", 17669, 17881 }, { "src/50_v8/19_settings_nav.lua", 17882, 18064 }, { "src/90_runtime/00_status_nav.lua", 18065, 18099 }, { "src/90_runtime/01_commands.lua", 18100, 18847 }, { "src/90_runtime/02_window_ctl.lua", 18848, 19065 }, { "src/90_runtime/03_input.lua", 19066, 19216 }, { "src/90_runtime/04_scheduler.lua", 19217, 19324 }, { "src/90_runtime/05_events.lua", 19325, 19434 }, { "src/90_runtime/06_unload.lua", 19435, 19532 }, { "src/90_runtime/07_boot.lua", 19533, 19620 } }
+V8.SrcMap = { { "src/00_core/00_header.lua", 6, 113 }, { "src/00_core/01_config.lua", 114, 229 }, { "src/00_core/02_theme.lua", 230, 357 }, { "src/00_core/03_bootstrap.lua", 358, 435 }, { "src/00_core/04_state.lua", 436, 743 }, { "src/00_core/05_helpers.lua", 744, 785 }, { "src/10_ui/00_window.lua", 786, 834 }, { "src/10_ui/01_toasts.lua", 835, 978 }, { "src/10_ui/02_console.lua", 979, 1199 }, { "src/10_ui/03_topbar_sidebar.lua", 1200, 1345 }, { "src/10_ui/04_factory.lua", 1346, 1681 }, { "src/10_ui/05_toggles_keybinds.lua", 1682, 2002 }, { "src/20_features/00_fly.lua", 2003, 2431 }, { "src/20_features/01_character.lua", 2432, 2563 }, { "src/20_features/02_esp.lua", 2564, 2890 }, { "src/20_features/03_world.lua", 2891, 2962 }, { "src/20_features/04_freecam.lua", 2963, 3044 }, { "src/20_features/05_drone.lua", 3045, 3161 }, { "src/20_features/06_actions.lua", 3162, 3564 }, { "src/20_features/07_spectate.lua", 3565, 3614 }, { "src/20_features/08_spectate_hud.lua", 3615, 3685 }, { "src/20_features/09_body.lua", 3686, 3832 }, { "src/20_features/10_wallwalk.lua", 3833, 4113 }, { "src/20_features/11_clicktp.lua", 4114, 4168 }, { "src/30_kit/00_widgets.lua", 4169, 4681 }, { "src/30_kit/01_icons.lua", 4682, 4800 }, { "src/30_kit/02_topbar_chips.lua", 4801, 4881 }, { "src/30_kit/03_drone_hud.lua", 4882, 5270 }, { "src/30_kit/04_net.lua", 5271, 5501 }, { "src/30_kit/05_playtime.lua", 5502, 6000 }, { "src/30_kit/06_animpack.lua", 6001, 6526 }, { "src/30_kit/07_sha256.lua", 6527, 6621 }, { "src/30_kit/08_profile_tx.lua", 6622, 6784 }, { "src/30_kit/09_hud.lua", 6785, 6948 }, { "src/30_kit/10_brand.lua", 6949, 7520 }, { "src/30_kit/11_owl.lua", 7521, 7903 }, { "src/40_tabs/00_home.lua", 7904, 8239 }, { "src/40_tabs/01_home_dashboard.lua", 8240, 8823 }, { "src/40_tabs/01_home_server.lua", 8824, 9098 }, { "src/40_tabs/02_movement.lua", 9099, 9432 }, { "src/40_tabs/02_movement_pack.lua", 9433, 9619 }, { "src/40_tabs/03_visuals.lua", 9620, 9714 }, { "src/40_tabs/04_players.lua", 9715, 9960 }, { "src/40_tabs/05_moderation.lua", 9961, 10143 }, { "src/40_tabs/06_server.lua", 10144, 10352 }, { "src/40_tabs/07_emotes.lua", 10353, 10946 }, { "src/40_tabs/08_settings.lua", 10947, 11388 }, { "src/40_tabs/09_shop.lua", 11389, 11713 }, { "src/40_tabs/10_scripts.lua", 11714, 11789 }, { "src/40_tabs/11_chat.lua", 11790, 11919 }, { "src/40_tabs/12_troll.lua", 11920, 12116 }, { "src/40_tabs/13_hychat.lua", 12117, 12498 }, { "src/50_v8/00_dock.lua", 12499, 13211 }, { "src/50_v8/01_shell.lua", 13212, 13648 }, { "src/50_v8/02_situations.lua", 13649, 13989 }, { "src/50_v8/03_persist.lua", 13990, 14599 }, { "src/50_v8/04_search.lua", 14600, 15059 }, { "src/50_v8/05_island.lua", 15060, 15359 }, { "src/50_v8/06_auto.lua", 15360, 15443 }, { "src/50_v8/07_mobile.lua", 15444, 15666 }, { "src/50_v8/08_quests.lua", 15667, 15932 }, { "src/50_v8/09_update.lua", 15933, 16193 }, { "src/50_v8/10_profiles.lua", 16194, 16633 }, { "src/50_v8/11_notify.lua", 16634, 16971 }, { "src/50_v8/12_colors.lua", 16972, 17135 }, { "src/50_v8/13_macros.lua", 17136, 17398 }, { "src/50_v8/14_diag.lua", 17399, 17711 }, { "src/50_v8/15_news.lua", 17712, 17925 }, { "src/50_v8/19_settings_nav.lua", 17926, 18108 }, { "src/90_runtime/00_status_nav.lua", 18109, 18143 }, { "src/90_runtime/01_commands.lua", 18144, 18891 }, { "src/90_runtime/02_window_ctl.lua", 18892, 19109 }, { "src/90_runtime/03_input.lua", 19110, 19260 }, { "src/90_runtime/04_scheduler.lua", 19261, 19368 }, { "src/90_runtime/05_events.lua", 19369, 19478 }, { "src/90_runtime/06_unload.lua", 19479, 19576 }, { "src/90_runtime/07_boot.lua", 19577, 19664 } }

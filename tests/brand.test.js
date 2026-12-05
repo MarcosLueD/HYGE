@@ -281,6 +281,53 @@ test('coruja: MascotId primeiro; sem getcustomasset não aparece; grava o PNG s�
   `);
 });
 
+test('coruja resolvida uma vez só (faixa + selos de verificado), com o motivo guardado', () => {
+  run(`
+    local B = V8.Brand
+    local calls = 0
+    B.OwlImage = function() calls = calls + 1 return "rbxasset://owl", "HYGE/owl.png" end
+    local a, fa = B.OwlOnce()
+    local b, fb = B.OwlOnce()
+    B.OwlOnce()
+    assert(a == "rbxasset://owl" and b == a and fa == "HYGE/owl.png" and fb == fa)
+    assert(calls == 1, "resolveu " .. calls .. " vezes")
+
+    -- sem coruja: nil + o motivo, e também não tenta de novo a cada selo
+    B.OwlDone, calls = nil, 0
+    B.OwlImage = function() calls = calls + 1 return nil, "executor sem getcustomasset" end
+    a, fa = B.OwlOnce()
+    B.OwlOnce()
+    assert(a == nil and fa:find("getcustomasset") and calls == 1, tostring(fa))
+
+    -- erro lá dentro: vira motivo (quem desenha o selo cai no azul, sem quebrar)
+    B.OwlDone = nil
+    B.OwlImage = function() error("bloqueado") end
+    a, fa = B.OwlOnce()
+    assert(a == nil and fa:find("bloqueado"), tostring(fa))
+  `);
+});
+
+test('selo de verificado: a coruja primeiro, o azul só sem ela; ninguém resolve a coruja por fora', () => {
+  // o painel inteiro pega a coruja por OwlOnce (fora dela, OwlImage só nos comentários)
+  const { listLua } = require('../build');
+  for (const file of listLua(path.join(ROOT, 'src'))) {
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    const code = fs.readFileSync(file, 'utf8').split(/\r?\n/)
+      .filter(l => !/^\s*--/.test(l)).join('\n');
+    const uses = (code.match(/OwlImage/g) || []).length;
+    const want = rel === 'src/30_kit/10_brand.lua' ? 2 : 0;   // a definição e o OwlOnce
+    assert.equal(uses, want, `${rel}: OwlImage ${uses}x (use V8.Brand.OwlOnce)`);
+  }
+  const shell = fs.readFileSync(path.join(ROOT, 'src/50_v8/01_shell.lua'), 'utf8');
+  const badge = shell.slice(shell.indexOf('H.Badge = function'));
+  assert.ok(badge.indexOf('V8.Brand.OwlBadge') > 0, 'H.Badge não usa a coruja');
+  assert.ok(badge.indexOf('V8.Brand.OwlBadge') < badge.indexOf('H.Blue'),
+    'o selo azul vem antes da coruja');
+  // os dois nomes de quem está com o painel ganham o selo
+  assert.match(shell, /H\.Badge\(head, 18, 2\)/);
+  assert.match(shell, /H\.Badge\(V8\.Dash\.NameRow, 15, 2\)/);
+});
+
 test('o azul da faixa no código é o mesmo conferido no contraste', () => {
   const src = fs.readFileSync(path.join(ROOT, 'src/30_kit/10_brand.lua'), 'utf8');
   assert.match(src, /B\.ROYAL = Color3\.fromRGB\(44, 40, 196\)/);

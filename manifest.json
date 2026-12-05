@@ -1,8 +1,8 @@
 {
   "version": "v9.4",
-  "build": "4a1a029c7f45",
+  "build": "8ba1c3cdcdf2",
   "file": "main.lua",
-  "size": 860808,
-  "sha256": "e44e233d38567ee477483920b000f15d538734f17bf7dc687ca70df112c33728",
+  "size": 862988,
+  "sha256": "b408684f99adc1112ebd6c3ddf862b106a01a39c7f18d7312c18ed3163974d6a",
   "eol": "lf"
 }
