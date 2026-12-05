@@ -45,6 +45,15 @@ estrutura, mesmos botões, mesmas posições e a mesma navegação.
 - **Selo de verificado**: a coruja substitui o check azul ao lado do nome de
   quem está com o painel (card do jogador no Início e cabeçalho do modo
   sidebar), `V8.Brand.OwlBadge`. Sem a coruja, o check azul volta.
+- **Na lista de jogadores do Roblox** (`src/50_v8/16_list_owl.lua`,
+  `V8.ListOwl`): a coruja logo depois do seu nome na lista do canto direito.
+  A lista é do Roblox (CoreGui, só pelo executor) e só você vê a coruja nela.
+  Sem caminho fixo: a sua linha é achada por `p_<UserId>` (o nome que o
+  Roblox dá) ou, sem ela, pelo texto com o seu nome, e só dentro da lista
+  (nunca na interface do painel). Um job de 1 s põe de novo quando o Roblox
+  recria a linha; sem achar, procura a cada 5 s e avisa uma vez. Ajustes ›
+  Coruja verificada liga/desliga (`SET.ListOwl`, vai na config) e mostra o
+  que está acontecendo.
 - A coruja é resolvida uma vez por sessão (`V8.Brand.OwlOnce`): a faixa e os
   selos usam a mesma, sem decodificar nem conferir o arquivo de novo.
 
@@ -72,6 +81,9 @@ estrutura, mesmos botões, mesmas posições e a mesma navegação.
   (base64 em Lua = Node, embutida = `assets/owl_128.png` byte a byte e em
   dia com o gerador, ordem MascotId → embutida → nenhuma, sem regravar à toa,
   resolvida uma vez só, selo com a coruja antes do azul).
+- `tests/listowl.test.js` (novo): a coruja na lista de jogadores numa árvore
+  de instâncias de mentira (a sua linha mesmo com nome repetido, só dentro
+  da lista, posição, linha recriada, desligar, sem acesso).
 - `docs/TESTES.md`: seção 4, o que conferir no jogo.
 
 ## v9.3

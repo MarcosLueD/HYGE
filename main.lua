@@ -1,7 +1,7 @@
 -- =============================================================================
 -- HYGE v9.4 — ARQUIVO GERADO, NÃO EDITE AQUI.
 -- Fonte: src/   ·   gerar de novo: npm run build  (ou: node build.js)
--- build: 8ba1c3cdcdf2
+-- build: 4188a50197ff
 -- =============================================================================
 --[[
 ================================================================================
@@ -13987,7 +13987,7 @@ do
     S.Render()
 end
 end)
-V8.Mod("src/50_v8/03_persist.lua", 13990, 14598, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/03_persist.lua", 13990, 14600, function() --------------------------------------------------------------------------------
 -- V8.0 / FASE 1 — PERSISTÊNCIA (HYGE/config.json)
 -- Salva/carrega keybinds, aparência, comportamento, velocidades, opções de ESP,
 -- waypoints, favoritos de emote, notas e a última situação.
@@ -14066,7 +14066,9 @@ do
                        -- v9.0.1: bloqueio do Shift Lock do Roblox
                        "NoShiftLock",
                        -- v9.3: dock recolhido pela alça, moldura da barra do Roblox
-                       "DockHidden", "TopbarFrame" }
+                       "DockHidden", "TopbarFrame",
+                       -- v9.4: coruja verificada na lista de jogadores do Roblox
+                       "ListOwl" }
     C.SetKeys = SET_KEYS   -- v9.0: os perfis usam a mesma lista
 
     -- v8.2: waypoints POR JOGO. State.Waypoints é sempre a lista do jogo
@@ -14597,7 +14599,7 @@ do
     end
 end
 end)
-V8.Mod("src/50_v8/04_search.lua", 14600, 15058, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/04_search.lua", 14602, 15060, function() --------------------------------------------------------------------------------
 -- V8.0 / FASE 1 — BUSCA GLOBAL (Ctrl+K)
 -- Overlay único que pesquisa situações, funções, jogadores, waypoints e
 -- comandos. Enter executa o item selecionado; ↑/↓ navegam; Esc fecha.
@@ -15057,7 +15059,7 @@ do
     end
 end
 end)
-V8.Mod("src/50_v8/05_island.lua", 15060, 15358, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/05_island.lua", 15062, 15360, function() --------------------------------------------------------------------------------
 -- v8.0 — ILHA NO TOPO DA TELA
 -- Pílula fixa no alto, centralizada: logo, hora, FPS e ping — à vista mesmo
 -- com o painel fechado. Clicar abre/fecha o painel.
@@ -15357,7 +15359,7 @@ do
     pcall(I.Update, State.Fps, nil)
 end
 end)
-V8.Mod("src/50_v8/06_auto.lua", 15360, 15442, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/06_auto.lua", 15362, 15444, function() --------------------------------------------------------------------------------
 -- v8.1 — RECURSOS AUTOMÁTICOS (Configurações › Ajustes › Automático)
 -- * escolha quais funções ligam sozinhas toda vez que o painel carrega
 --   (SET.Auto, vai na config em disco). O BootStep "Automático" roda depois do
@@ -15441,7 +15443,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/07_mobile.lua", 15444, 15665, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/07_mobile.lua", 15446, 15667, function() --------------------------------------------------------------------------------
 -- v8.2 — CELULAR (botões na tela + janela que cabe)
 -- * Botões na tela (SET.TouchHud; padrão: ligado em aparelho com toque):
 --   FLY liga/desliga o voo; com ele ligado aparecem SUBIR, DESCER e 2x.
@@ -15664,7 +15666,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/08_quests.lua", 15667, 15931, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/08_quests.lua", 15669, 15933, function() --------------------------------------------------------------------------------
 -- v8.2 — MISSÕES E BÔNUS DIÁRIO (Playtime Shop › Missões de hoje)
 -- Mais um jeito de ganhar pontos além do 1/minuto:
 --   * bônus diário: na primeira vez que o painel abre no dia. Dias seguidos
@@ -15930,7 +15932,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/09_update.lua", 15933, 16192, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/09_update.lua", 15935, 16194, function() --------------------------------------------------------------------------------
 -- v8.2 — ATUALIZAÇÃO (Configurações › Ajustes › Atualização)
 -- Confere se existe um main.lua mais novo no endereço de atualização:
 --   * aberto pelo loader.lua: o loader conta qual build ele rodou
@@ -16191,7 +16193,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/10_profiles.lua", 16194, 16632, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/10_profiles.lua", 16196, 16634, function() --------------------------------------------------------------------------------
 -- v9.0 — PERFIS (Configurações › Dados › Perfis)
 -- Um perfil é o painel inteiro guardado com um nome: tema, tamanho, teclas,
 -- macros, velocidades, opções de ESP, favoritos, ajustes e as funções que
@@ -16631,7 +16633,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/11_notify.lua", 16634, 16970, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/11_notify.lua", 16636, 16972, function() --------------------------------------------------------------------------------
 -- v9.0 — CENTRAL DE NOTIFICAÇÕES
 -- Todo Toast passa a ficar guardado (os últimos 60). O sino na ilha do topo
 -- mostra quantos chegaram desde a última olhada; clicar abre a lista.
@@ -16969,7 +16971,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/12_colors.lua", 16972, 17134, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/12_colors.lua", 16974, 17136, function() --------------------------------------------------------------------------------
 -- v9.0 — COR PERSONALIZADA (Configurações › Visual)
 -- Tema "Personalizado": a base escura do Grafite levemente tingida + a cor de
 -- destaque que você escolher (matiz 0–360° e intensidade). USAR ESTA COR
@@ -17133,7 +17135,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/13_macros.lua", 17136, 17397, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/13_macros.lua", 17138, 17399, function() --------------------------------------------------------------------------------
 -- v9.0 — MACROS DE TECLADO (Configurações › Teclas › Macros de teclado)
 -- Uma tecla roda qualquer comando da barra (;) — "tp joao", "sit caça",
 -- "flyspeed 200", "theme rosa"... Vários de uma vez: separe com &&
@@ -17396,7 +17398,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/14_diag.lua", 17399, 17710, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/14_diag.lua", 17401, 17712, function() --------------------------------------------------------------------------------
 -- v9.0 — DIAGNÓSTICO (Configurações › Sistema › Diagnóstico)
 -- Num lugar só: o que este executor suporta, quanto o boot demorou, qual
 -- módulo falhou (e em que linha do src/), memória, FPS/ping e os últimos
@@ -17709,7 +17711,7 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/15_news.lua", 17712, 17924, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/15_news.lua", 17714, 17926, function() --------------------------------------------------------------------------------
 -- v9.0 — NOVIDADES / BOAS-VINDAS
 -- Na primeira vez que uma versão nova abre, aparece um cartão com o que
 -- mudou. Quem nunca usou o HYGE (sem config salva) vê os primeiros passos.
@@ -17734,7 +17736,7 @@ do
             { "gem",      "Tema HYGE", "Azul-marinho com rosa neon, as cores do logo. É o padrão agora; quem usava o Grafite passou para ele — os outros temas continuam em Configurações › Aparência." },
             { "layers",   "Janela neon", "Borda rosa com um brilho que respira devagar e um véu azul no alto. No cabeçalho, o triângulo do logo e o \"HYGE\" em degradê." },
             { "home",     "Faixa do Início", "O logo refeito no topo do Início: triângulo neon, \"HYGE\" por cima, a bolinha, o brilho e a coruja sentada no canto." },
-            { "check",    "Coruja verificada", "A coruja do logo virou o selo de verificado ao lado do seu nome (no lugar do check azul)." },
+            { "check",    "Coruja verificada", "A coruja do logo virou o selo de verificado do seu nome: no painel (no lugar do check azul) e na lista de jogadores do Roblox, onde só você vê." },
             { "bolt",     "Detalhes que acendem", "Switches ligados e sliders brilham, botões têm contorno neon, títulos de seção ganham um tracinho e os cartões, um vidro." },
             { "signal",   "Ilha e dock", "As barras do HUD trocaram o neon azul pelo rosa do logo, em vidro índigo. Mesmos botões, mesmo lugar." },
         }
@@ -17923,7 +17925,233 @@ do
     Build()
 end
 end)
-V8.Mod("src/50_v8/19_settings_nav.lua", 17926, 18107, function() --------------------------------------------------------------------------------
+V8.Mod("src/50_v8/16_list_owl.lua", 17928, 18152, function() --------------------------------------------------------------------------------
+-- v9.4 — CORUJA VERIFICADA NA LISTA DE JOGADORES DO ROBLOX
+-- A coruja do logo como selo de verificado logo depois do SEU nome na lista
+-- de jogadores do Roblox (canto superior direito, a da tecla Tab).
+-- Essa lista é do próprio Roblox (CoreGui): só o executor tem acesso, e o
+-- painel só põe um ImageLabel dentro do texto do seu nome, sem mexer em mais
+-- nada dela. É local: só quem roda o painel vê (cada jogador tem a sua lista).
+-- A lista muda a cada atualização do Roblox, então não há caminho fixo: a
+-- linha é achada pelo nome "p_<UserId>" (como o Roblox nomeia) ou, sem ela,
+-- pelo texto com o seu nome. Não achou: não faz nada (o motivo fica em
+-- Ajustes › Coruja verificada). O Roblox recria a linha quando a lista muda:
+-- um job do scheduler (1 s) confere e põe de novo.
+-- Tudo em V8.ListOwl: zero locais novos no chunk principal.
+--------------------------------------------------------------------------------
+-- [listowl:begin] (tests/listowl.test.js roda este bloco)
+do
+    V8.ListOwl = {}
+    local L = V8.ListOwl
+
+    -- texto como aparece -> como comparar: sem rich text, sem o glifo de
+    -- verificado do Roblox (uso privado do Unicode, U+E000–U+F8FF) e sem
+    -- espaço nas pontas
+    L.Norm = function(s)
+        if type(s) ~= "string" then return "" end
+        s = s:gsub("<[^>]*>", "")
+        s = s:gsub("\238[\128-\191][\128-\191]", ""):gsub("\239[\128-\163][\128-\191]", "")
+        return (s:gsub("^%s+", ""):gsub("%s+$", ""))
+    end
+
+    -- nome de exibição e @usuário, sem repetir nem vazio
+    L.Names = function(display, name)
+        local out = {}
+        for _, n in ipairs({ display or "", name or "" }) do
+            if type(n) == "string" and n ~= "" and n ~= out[1] then table.insert(out, n) end
+        end
+        return out
+    end
+
+    L.Match = function(text, names)
+        local t = L.Norm(text)
+        if t == "" then return false end
+        for _, n in ipairs(names) do
+            if t == n then return true end
+        end
+        return false
+    end
+
+    -- o texto do nome dentro de scope: o que se chama "PlayerName" (o nome
+    -- que o Roblox usa) ganha; depois o visível; depois qualquer um
+    local function Label(scope, names)
+        local vis, any
+        for _, d in ipairs(scope:GetDescendants()) do
+            if (d:IsA("TextLabel") or d:IsA("TextButton")) and L.Match(d.Text, names) then
+                if d.Name == "PlayerName" then return d end
+                if d.Visible ~= false then vis = vis or d end
+                any = any or d
+            end
+        end
+        return vis or any
+    end
+
+    -- onde procurar: a ScreenGui "PlayerList" do CoreGui e o que tiver
+    -- "playerlist"/"leaderboard" no nome (no CoreGui e no RobloxGui). Nunca
+    -- o CoreGui inteiro: a interface do painel pode morar lá, com seu nome.
+    L.Roots = function(core)
+        local out, seen = {}, {}
+        local function Add(x)
+            if x and not seen[x] then seen[x] = true table.insert(out, x) end
+        end
+        Add(core:FindFirstChild("PlayerList"))
+        for _, holder in ipairs({ core, core:FindFirstChild("RobloxGui") }) do
+            for _, c in ipairs(holder:GetChildren()) do
+                local n = c.Name:lower()
+                if n:find("playerlist", 1, true) or n:find("leaderboard", 1, true) then Add(c) end
+            end
+        end
+        return out
+    end
+
+    -- o texto do seu nome na lista. Devolve (rótulo, como achou) ou
+    -- (nil, motivo).
+    L.Find = function(root, userId, names)
+        if not root then return nil, "sem lista" end
+        local key = "p_" .. tostring(userId)
+        local entry
+        for _, d in ipairs(root:GetDescendants()) do
+            if d.Name == key then entry = d break end
+        end
+        if entry then
+            local l = Label(entry, names)
+            if l then return l, key end
+        end
+        local l = Label(root, names)
+        if l then return l, "texto" end
+        return nil, entry and (key .. " sem o nome") or "nome não achado"
+    end
+
+    -- x da coruja (a partir da esquerda do rótulo): logo depois do texto
+    L.Place = function(align, labelW, boundsX, gap)
+        gap = gap or 4
+        if align == "Center" then return (labelW + boundsX) / 2 + gap end
+        if align == "Right" then return labelW + gap end
+        return boundsX + gap
+    end
+
+    -- tamanho da coruja pela altura do texto (a imagem tem folga em volta)
+    L.Size = function(boundsY)
+        return math.max(14, math.min(26, math.floor((boundsY or 0) * 1.25 + 0.5)))
+    end
+end
+-- [listowl:end]
+
+do
+    local L = V8.ListOwl
+    if SET.ListOwl == nil then SET.ListOwl = true end
+    L.Status = "procurando"
+    local owl, label
+    local nextScan, misses, lastLog = 0, 0, nil
+
+    local core
+    pcall(function() core = game:GetService("CoreGui") end)
+
+    -- kind: loga no console (uma vez por motivo)
+    local function SetStatus(s, kind)
+        L.Status = s
+        if L.StatusLbl then L.StatusLbl.Text = "Agora: " .. s end
+        if kind and lastLog ~= s then
+            lastLog = s
+            Log("Coruja na lista de jogadores: " .. s, kind)
+        end
+    end
+
+    L.Clear = function()
+        if owl then pcall(function() owl:Destroy() end) end
+        owl, label = nil, nil
+    end
+
+    L.Fit = function()
+        local b = label.TextBounds
+        local s = L.Size(b.Y)
+        local x = L.Place(label.TextXAlignment.Name, label.AbsoluteSize.X, b.X, 4)
+        owl.Size = UDim2.new(0, s, 0, s)
+        owl.Position = UDim2.new(0, math.floor(x + 0.5), 0.5, 0)
+        owl.ZIndex = label.ZIndex + 1
+    end
+
+    L.Tick = function()
+        if SET.ListOwl == false then
+            if owl then L.Clear() end
+            SetStatus("desligada")
+            return
+        end
+        if L.NoAccess then return end
+        -- ainda no lugar: só acompanha o texto (nome trocado, fonte carregada)
+        if owl and label and owl.Parent == label and label.Parent then
+            pcall(L.Fit)
+            return
+        end
+        if owl then L.Clear() end   -- o Roblox recriou a linha
+        if os.clock() < nextScan then return end
+        nextScan = os.clock() + 5
+
+        local img, why = nil, "módulo da marca ausente"
+        if V8.Brand and V8.Brand.OwlOnce then img, why = V8.Brand.OwlOnce() end
+        if not img then
+            -- a faixa do Início já avisou o motivo no console
+            SetStatus("sem a coruja (" .. tostring(why) .. ")")
+            return
+        end
+
+        local okR, roots = pcall(L.Roots, core)
+        if not okR then
+            L.NoAccess = true
+            SetStatus("sem acesso à lista do Roblox (só pelo executor)", "warn")
+            return
+        end
+        local names = L.Names(LocalPlayer.DisplayName, LocalPlayer.Name)
+        for _, r in ipairs(roots) do
+            local ok, l = pcall(L.Find, r, LocalPlayer.UserId, names)
+            if ok and l then
+                local okP, o = pcall(function()
+                    local x = Instance.new("ImageLabel")
+                    x.Name = "HYGE_Verified"
+                    x.AnchorPoint = Vector2.new(0, 0.5)
+                    x.BackgroundTransparency = 1
+                    x.Image = img
+                    x.ScaleType = Enum.ScaleType.Fit
+                    x.Parent = l
+                    return x
+                end)
+                if not okP then
+                    L.NoAccess = true
+                    SetStatus("a lista do Roblox não aceitou a coruja: " .. tostring(o), "warn")
+                    return
+                end
+                owl, label = Track(o), l
+                pcall(L.Fit)
+                misses = 0
+                SetStatus("ao lado do seu nome", "ok")
+                return
+            end
+        end
+        -- entrando no jogo a lista pode ainda não ter montado: só avisa
+        -- depois de 3 tentativas (15 s)
+        misses = misses + 1
+        SetStatus((#roots == 0)
+            and "a lista do Roblox não está na tela (o jogo pode ter desligado)"
+            or "não achei seu nome na lista do Roblox", misses >= 3 and "warn" or nil)
+    end
+
+    if Tabs.Settings then
+        local card = CreateCard(Tabs.Settings, "CORUJA VERIFICADA", 10)
+        CheckRow(card, "Coruja na lista de jogadores",
+            "Depois do seu nome na lista do Roblox (canto direito). Só você vê: cada jogador tem a sua lista.",
+            function() return SET.ListOwl ~= false end,
+            function(v)
+                SET.ListOwl = v and true or false
+                L.NoAccess, nextScan, misses = nil, 0, 0
+                pcall(L.Tick)
+            end, 1)
+        L.StatusLbl = SubLabel(card, "Agora: " .. L.Status, 2)
+    end
+
+    V8.Job(1, L.Tick)
+end
+end)
+V8.Mod("src/50_v8/19_settings_nav.lua", 18154, 18336, function() --------------------------------------------------------------------------------
 -- v9.0 — AJUSTES ORGANIZADOS (Configurações › Ajustes)
 -- A aba tinha ~20 cartões numa rolagem só. Agora, no topo:
 --   * categorias em pílula: Tudo · Geral · Teclas · Visual · Dados · Sistema
@@ -17961,6 +18189,7 @@ do
             ["notificacoes"]           = { "visual", 3 },
             ["navegacao"]              = { "visual", 4 },
             ["ilha no topo"]           = { "visual", 5 },
+            ["coruja verificada"]      = { "visual", 6 },
             ["perfis"]                 = { "dados", 1 },
             ["configuracao em disco"]  = { "dados", 2 },
             ["atualizacao"]            = { "sistema", 1 },
@@ -18141,7 +18370,7 @@ AddNav("Scripts", 11)
 AddNav("HyChat", 12)      -- v8.1
 AddNav("Chat", 13)
 
-V8.Mod("src/90_runtime/01_commands.lua", 18144, 18890, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/01_commands.lua", 18373, 19119, function() --------------------------------------------------------------------------------
 -- BARRA DE COMANDOS (histórico, autocomplete, aliases)
 --------------------------------------------------------------------------------
 do
@@ -18889,7 +19118,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/02_window_ctl.lua", 18892, 19108, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/02_window_ctl.lua", 19121, 19337, function() --------------------------------------------------------------------------------
 -- ORB FLUTUANTE
 --------------------------------------------------------------------------------
 do
@@ -19107,7 +19336,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/03_input.lua", 19110, 19259, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/03_input.lua", 19339, 19488, function() --------------------------------------------------------------------------------
 -- INPUT GLOBAL (teclas)
 --------------------------------------------------------------------------------
 -- v8.0: teclas que cada modo usa para se mover. Com o modo ligado, um atalho
@@ -19258,7 +19487,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/04_scheduler.lua", 19261, 19367, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/04_scheduler.lua", 19490, 19596, function() --------------------------------------------------------------------------------
 -- SCHEDULER ÚNICO (um Heartbeat para todo o painel)
 --------------------------------------------------------------------------------
 do
@@ -19366,7 +19595,7 @@ do
 end
 
 end)
-V8.Mod("src/90_runtime/05_events.lua", 19369, 19477, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/05_events.lua", 19598, 19706, function() --------------------------------------------------------------------------------
 -- RESPAWN: reaplica o que estava ligado (e avisa o que não deu)
 --------------------------------------------------------------------------------
 Conn.CharAdded = LocalPlayer.CharacterAdded:Connect(function(char)
@@ -19476,7 +19705,7 @@ end)
 --------------------------------------------------------------------------------
 
 end)
-V8.Mod("src/90_runtime/06_unload.lua", 19479, 19575, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/06_unload.lua", 19708, 19804, function() --------------------------------------------------------------------------------
 -- UNLOAD (desfaz tudo)
 --------------------------------------------------------------------------------
 Unload = function()
@@ -19574,7 +19803,7 @@ pcall(function()
 end)
 
 end)
-V8.Mod("src/90_runtime/07_boot.lua", 19577, 19663, function() --------------------------------------------------------------------------------
+V8.Mod("src/90_runtime/07_boot.lua", 19806, 19892, function() --------------------------------------------------------------------------------
 -- BOOT
 --------------------------------------------------------------------------------
 do
@@ -19662,4 +19891,4 @@ do
     end
 end
 end)
-V8.SrcMap = { { "src/00_core/00_header.lua", 6, 113 }, { "src/00_core/01_config.lua", 114, 229 }, { "src/00_core/02_theme.lua", 230, 357 }, { "src/00_core/03_bootstrap.lua", 358, 435 }, { "src/00_core/04_state.lua", 436, 743 }, { "src/00_core/05_helpers.lua", 744, 785 }, { "src/10_ui/00_window.lua", 786, 834 }, { "src/10_ui/01_toasts.lua", 835, 978 }, { "src/10_ui/02_console.lua", 979, 1199 }, { "src/10_ui/03_topbar_sidebar.lua", 1200, 1345 }, { "src/10_ui/04_factory.lua", 1346, 1681 }, { "src/10_ui/05_toggles_keybinds.lua", 1682, 2002 }, { "src/20_features/00_fly.lua", 2003, 2431 }, { "src/20_features/01_character.lua", 2432, 2563 }, { "src/20_features/02_esp.lua", 2564, 2890 }, { "src/20_features/03_world.lua", 2891, 2962 }, { "src/20_features/04_freecam.lua", 2963, 3044 }, { "src/20_features/05_drone.lua", 3045, 3161 }, { "src/20_features/06_actions.lua", 3162, 3564 }, { "src/20_features/07_spectate.lua", 3565, 3614 }, { "src/20_features/08_spectate_hud.lua", 3615, 3685 }, { "src/20_features/09_body.lua", 3686, 3832 }, { "src/20_features/10_wallwalk.lua", 3833, 4113 }, { "src/20_features/11_clicktp.lua", 4114, 4168 }, { "src/30_kit/00_widgets.lua", 4169, 4681 }, { "src/30_kit/01_icons.lua", 4682, 4800 }, { "src/30_kit/02_topbar_chips.lua", 4801, 4881 }, { "src/30_kit/03_drone_hud.lua", 4882, 5270 }, { "src/30_kit/04_net.lua", 5271, 5501 }, { "src/30_kit/05_playtime.lua", 5502, 6000 }, { "src/30_kit/06_animpack.lua", 6001, 6526 }, { "src/30_kit/07_sha256.lua", 6527, 6621 }, { "src/30_kit/08_profile_tx.lua", 6622, 6784 }, { "src/30_kit/09_hud.lua", 6785, 6948 }, { "src/30_kit/10_brand.lua", 6949, 7520 }, { "src/30_kit/11_owl.lua", 7521, 7903 }, { "src/40_tabs/00_home.lua", 7904, 8239 }, { "src/40_tabs/01_home_dashboard.lua", 8240, 8823 }, { "src/40_tabs/01_home_server.lua", 8824, 9098 }, { "src/40_tabs/02_movement.lua", 9099, 9432 }, { "src/40_tabs/02_movement_pack.lua", 9433, 9619 }, { "src/40_tabs/03_visuals.lua", 9620, 9714 }, { "src/40_tabs/04_players.lua", 9715, 9960 }, { "src/40_tabs/05_moderation.lua", 9961, 10143 }, { "src/40_tabs/06_server.lua", 10144, 10352 }, { "src/40_tabs/07_emotes.lua", 10353, 10946 }, { "src/40_tabs/08_settings.lua", 10947, 11388 }, { "src/40_tabs/09_shop.lua", 11389, 11713 }, { "src/40_tabs/10_scripts.lua", 11714, 11789 }, { "src/40_tabs/11_chat.lua", 11790, 11919 }, { "src/40_tabs/12_troll.lua", 11920, 12116 }, { "src/40_tabs/13_hychat.lua", 12117, 12498 }, { "src/50_v8/00_dock.lua", 12499, 13211 }, { "src/50_v8/01_shell.lua", 13212, 13648 }, { "src/50_v8/02_situations.lua", 13649, 13989 }, { "src/50_v8/03_persist.lua", 13990, 14599 }, { "src/50_v8/04_search.lua", 14600, 15059 }, { "src/50_v8/05_island.lua", 15060, 15359 }, { "src/50_v8/06_auto.lua", 15360, 15443 }, { "src/50_v8/07_mobile.lua", 15444, 15666 }, { "src/50_v8/08_quests.lua", 15667, 15932 }, { "src/50_v8/09_update.lua", 15933, 16193 }, { "src/50_v8/10_profiles.lua", 16194, 16633 }, { "src/50_v8/11_notify.lua", 16634, 16971 }, { "src/50_v8/12_colors.lua", 16972, 17135 }, { "src/50_v8/13_macros.lua", 17136, 17398 }, { "src/50_v8/14_diag.lua", 17399, 17711 }, { "src/50_v8/15_news.lua", 17712, 17925 }, { "src/50_v8/19_settings_nav.lua", 17926, 18108 }, { "src/90_runtime/00_status_nav.lua", 18109, 18143 }, { "src/90_runtime/01_commands.lua", 18144, 18891 }, { "src/90_runtime/02_window_ctl.lua", 18892, 19109 }, { "src/90_runtime/03_input.lua", 19110, 19260 }, { "src/90_runtime/04_scheduler.lua", 19261, 19368 }, { "src/90_runtime/05_events.lua", 19369, 19478 }, { "src/90_runtime/06_unload.lua", 19479, 19576 }, { "src/90_runtime/07_boot.lua", 19577, 19664 } }
+V8.SrcMap = { { "src/00_core/00_header.lua", 6, 113 }, { "src/00_core/01_config.lua", 114, 229 }, { "src/00_core/02_theme.lua", 230, 357 }, { "src/00_core/03_bootstrap.lua", 358, 435 }, { "src/00_core/04_state.lua", 436, 743 }, { "src/00_core/05_helpers.lua", 744, 785 }, { "src/10_ui/00_window.lua", 786, 834 }, { "src/10_ui/01_toasts.lua", 835, 978 }, { "src/10_ui/02_console.lua", 979, 1199 }, { "src/10_ui/03_topbar_sidebar.lua", 1200, 1345 }, { "src/10_ui/04_factory.lua", 1346, 1681 }, { "src/10_ui/05_toggles_keybinds.lua", 1682, 2002 }, { "src/20_features/00_fly.lua", 2003, 2431 }, { "src/20_features/01_character.lua", 2432, 2563 }, { "src/20_features/02_esp.lua", 2564, 2890 }, { "src/20_features/03_world.lua", 2891, 2962 }, { "src/20_features/04_freecam.lua", 2963, 3044 }, { "src/20_features/05_drone.lua", 3045, 3161 }, { "src/20_features/06_actions.lua", 3162, 3564 }, { "src/20_features/07_spectate.lua", 3565, 3614 }, { "src/20_features/08_spectate_hud.lua", 3615, 3685 }, { "src/20_features/09_body.lua", 3686, 3832 }, { "src/20_features/10_wallwalk.lua", 3833, 4113 }, { "src/20_features/11_clicktp.lua", 4114, 4168 }, { "src/30_kit/00_widgets.lua", 4169, 4681 }, { "src/30_kit/01_icons.lua", 4682, 4800 }, { "src/30_kit/02_topbar_chips.lua", 4801, 4881 }, { "src/30_kit/03_drone_hud.lua", 4882, 5270 }, { "src/30_kit/04_net.lua", 5271, 5501 }, { "src/30_kit/05_playtime.lua", 5502, 6000 }, { "src/30_kit/06_animpack.lua", 6001, 6526 }, { "src/30_kit/07_sha256.lua", 6527, 6621 }, { "src/30_kit/08_profile_tx.lua", 6622, 6784 }, { "src/30_kit/09_hud.lua", 6785, 6948 }, { "src/30_kit/10_brand.lua", 6949, 7520 }, { "src/30_kit/11_owl.lua", 7521, 7903 }, { "src/40_tabs/00_home.lua", 7904, 8239 }, { "src/40_tabs/01_home_dashboard.lua", 8240, 8823 }, { "src/40_tabs/01_home_server.lua", 8824, 9098 }, { "src/40_tabs/02_movement.lua", 9099, 9432 }, { "src/40_tabs/02_movement_pack.lua", 9433, 9619 }, { "src/40_tabs/03_visuals.lua", 9620, 9714 }, { "src/40_tabs/04_players.lua", 9715, 9960 }, { "src/40_tabs/05_moderation.lua", 9961, 10143 }, { "src/40_tabs/06_server.lua", 10144, 10352 }, { "src/40_tabs/07_emotes.lua", 10353, 10946 }, { "src/40_tabs/08_settings.lua", 10947, 11388 }, { "src/40_tabs/09_shop.lua", 11389, 11713 }, { "src/40_tabs/10_scripts.lua", 11714, 11789 }, { "src/40_tabs/11_chat.lua", 11790, 11919 }, { "src/40_tabs/12_troll.lua", 11920, 12116 }, { "src/40_tabs/13_hychat.lua", 12117, 12498 }, { "src/50_v8/00_dock.lua", 12499, 13211 }, { "src/50_v8/01_shell.lua", 13212, 13648 }, { "src/50_v8/02_situations.lua", 13649, 13989 }, { "src/50_v8/03_persist.lua", 13990, 14601 }, { "src/50_v8/04_search.lua", 14602, 15061 }, { "src/50_v8/05_island.lua", 15062, 15361 }, { "src/50_v8/06_auto.lua", 15362, 15445 }, { "src/50_v8/07_mobile.lua", 15446, 15668 }, { "src/50_v8/08_quests.lua", 15669, 15934 }, { "src/50_v8/09_update.lua", 15935, 16195 }, { "src/50_v8/10_profiles.lua", 16196, 16635 }, { "src/50_v8/11_notify.lua", 16636, 16973 }, { "src/50_v8/12_colors.lua", 16974, 17137 }, { "src/50_v8/13_macros.lua", 17138, 17400 }, { "src/50_v8/14_diag.lua", 17401, 17713 }, { "src/50_v8/15_news.lua", 17714, 17927 }, { "src/50_v8/16_list_owl.lua", 17928, 18153 }, { "src/50_v8/19_settings_nav.lua", 18154, 18337 }, { "src/90_runtime/00_status_nav.lua", 18338, 18372 }, { "src/90_runtime/01_commands.lua", 18373, 19120 }, { "src/90_runtime/02_window_ctl.lua", 19121, 19338 }, { "src/90_runtime/03_input.lua", 19339, 19489 }, { "src/90_runtime/04_scheduler.lua", 19490, 19597 }, { "src/90_runtime/05_events.lua", 19598, 19707 }, { "src/90_runtime/06_unload.lua", 19708, 19805 }, { "src/90_runtime/07_boot.lua", 19806, 19893 } }

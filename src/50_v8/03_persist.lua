@@ -77,7 +77,9 @@ do
                        -- v9.0.1: bloqueio do Shift Lock do Roblox
                        "NoShiftLock",
                        -- v9.3: dock recolhido pela alça, moldura da barra do Roblox
-                       "DockHidden", "TopbarFrame" }
+                       "DockHidden", "TopbarFrame",
+                       -- v9.4: coruja verificada na lista de jogadores do Roblox
+                       "ListOwl" }
     C.SetKeys = SET_KEYS   -- v9.0: os perfis usam a mesma lista
 
     -- v8.2: waypoints POR JOGO. State.Waypoints é sempre a lista do jogo

@@ -136,6 +136,7 @@ Roda `tests/*.test.js` com o test runner do Node (sem dependência extra além d
 | `server.test.js` | servidor com o Roblox imitado: cargos e permissão por ação (moderador / admin / dono, proteção de cargo), `HYGE_Status`, alvo inexistente / que saiu / sem personagem / você mesmo, argumento inválido ou a mais, limite por ação e geral, registro (sem inundação, sem dados desnecessários), erro interno que não vaza, filtro, entrega do painel |
 | `hud.test.js` | barras do HUD (v9.3): qualidade da conexão pelo ping, cor do FPS, dock recolhido sempre inteiro fora da tela, alça à vista e fora do alcance da janela, estado salvo na config |
 | `brand.test.js` | visual do logo (v9.4): triângulo equilátero com os traços ligando os vértices e cabendo na caixa, miolo sem fresta escondido pelo contorno, versões comparadas por número, troca única Grafite → HYGE (só na config do disco), todos os temas com as mesmas chaves, contraste do tema HYGE, da faixa do Início e das barras do HUD; coruja: base64 em Lua igual ao Node, embutida = `assets/owl_128.png` byte a byte, ordem MascotId → embutida → nenhuma, grava o PNG só quando muda, resolvida uma vez só (faixa + selos), selo de verificado com a coruja antes do azul |
+| `listowl.test.js` | coruja verificada na lista de jogadores do Roblox (v9.4), numa árvore de instâncias de mentira: acha a **sua** linha (`p_<UserId>`) mesmo com outro jogador de mesmo nome de exibição, nome sem rich text nem glifo de verificado, nunca procura fora da lista (o painel também mostra o seu nome), coruja logo depois do texto, de novo quando o Roblox recria a linha, sai ao desligar, não insiste sem acesso ao CoreGui, escolha salva na config |
 | `bridge.test.js` | o cliente (v9.2): sem servidor / sem cargo / sem permissão nada é enviado nem simulado e o motivo aparece; os pedidos saem no formato que o servidor aceita; liga/desliga só com a confirmação; servidor v9.1; `HYGE_Status` estranho ou que trava |
 | `diag.test.js` | contabilidade de conexões e tarefas; nenhuma conexão persistente fora do `Conn` (`tools/leaks.js`) |
 
@@ -231,7 +232,11 @@ desligado volta para a janela larga com sidebar (e a bolinha H para abrir).
 - **Faixa do Início**: "Olá, <nome>" e o logo refeito em UI (triângulo neon
   com miolo escuro, "HYGE" por cima, a bolinha, o brilho e a coruja).
 - **Coruja verificada**: a coruja é o selo de verificado ao lado do seu nome
-  (no lugar do check azul, que volta se a coruja não puder aparecer).
+  no painel (no lugar do check azul, que volta se a coruja não puder
+  aparecer) e logo depois do seu nome na **lista de jogadores do Roblox**
+  (canto direito). Essa lista é do Roblox: só você vê a coruja nela, e uma
+  atualização do Roblox pode mudar a lista e fazer a coruja sumir dela (o
+  motivo aparece em Ajustes › Coruja verificada, que também desliga).
 - **Detalhes que acendem**: switches ligados e sliders com brilho, botões e
   campos com contorno neon, tracinho antes dos títulos de seção, cartões com
   vidro, sub-aba ativa com brilho.

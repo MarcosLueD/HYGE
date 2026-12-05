@@ -36,6 +36,7 @@ do
             ["notificacoes"]           = { "visual", 3 },
             ["navegacao"]              = { "visual", 4 },
             ["ilha no topo"]           = { "visual", 5 },
+            ["coruja verificada"]      = { "visual", 6 },
             ["perfis"]                 = { "dados", 1 },
             ["configuracao em disco"]  = { "dados", 2 },
             ["atualizacao"]            = { "sistema", 1 },
